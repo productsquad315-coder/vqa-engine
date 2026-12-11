@@ -29,7 +29,7 @@ dependencies = [
     # Used only as an HTTP client (Playwright's APIRequestContext, via
     # execution/transport.py) -- no browser engine is installed or launched.
     "playwright==1.63.0",
-    "pydantic==2.13.5",
+    "pydantic==2.14.4",
     "pyyaml==6.0.3",
     "openpyxl==3.1.5",
 ]
