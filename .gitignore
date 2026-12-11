@@ -1,11 +1,48 @@
-# Root-level safety net. vqa-engine/ and widget-qa-demo/ each carry their
-# own, more specific .gitignore as well.
 __pycache__/
 *.py[cod]
 *.egg-info/
 .venv/
 venv/
+build/
+dist/
 .pytest_cache/
+.coverage
+htmlcov/
+
+# Every ad hoc local pytest scratch directory (.pytest-onboard, .pytest-retention-repeat-1,
+# .pytest-unit-a-d-tty, etc.) created during manual interactive debugging. A general glob
+# instead of naming each one by hand -- the previous piecemeal list (specific .pytest-managed*/
+# .pytest-service*/ etc. entries) missed 55 of 65 such directories found in one audit, any of
+# which could have been swept into a commit by a broad `git add`.
+.pytest-*/
+
+# Disposable local environments created while verifying a clean installation.
+.release-venv*/
+
+# Run outputs are never committed
 runs/
-plan.json
-results.json
+**/runs/
+
+# Created by scripts/install-windows.ps1 and local test runs
+.vqa-runtime/
+.vqa-install-temp/
+.qa-venv-real/
+.pip-temp/
+vqa.cmd
+
+# Per-run evidence and local target configurations.  Keep reviewed fixtures
+# and tests in source control; do not accidentally ship reports, credentials,
+# captured responses, screenshots, or a developer's target configuration.
+outputs/
+petstore-qa/
+real-world/
+
+# Default output folders for `qa demo` / `qa try` / `qa new` / `qa onboard`
+# when run from this repo root during local testing.
+vqa-demo/
+vqa-try/
+vqa-project/
+
+# Created by VQA at run time
+.vqa.lock
+plan.lock.json.lock

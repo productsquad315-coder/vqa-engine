@@ -1,0 +1,157 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Auth zoo",
+    "version": "1.0.0"
+  },
+  "host": "auth.example.test",
+  "schemes": [
+    "https"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "securityDefinitions": {
+    "key_header": {
+      "type": "apiKey",
+      "name": "X-Key",
+      "in": "header"
+    },
+    "key_query": {
+      "type": "apiKey",
+      "name": "api_key",
+      "in": "query"
+    },
+    "basic_auth": {
+      "type": "basic"
+    },
+    "oauth_pw": {
+      "type": "oauth2",
+      "flow": "password",
+      "tokenUrl": "https://auth.example.test/token",
+      "scopes": {
+        "read": "read things"
+      }
+    },
+    "oauth_imp": {
+      "type": "oauth2",
+      "flow": "implicit",
+      "authorizationUrl": "https://auth.example.test/authorize",
+      "scopes": {
+        "read": "read things"
+      }
+    },
+    "oauth_odd": {
+      "type": "oauth2",
+      "flow": "device",
+      "tokenUrl": "https://auth.example.test/device",
+      "scopes": {}
+    }
+  },
+  "paths": {
+    "/a": {
+      "get": {
+        "operationId": "viaHeaderKey",
+        "security": [
+          {
+            "key_header": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/b": {
+      "get": {
+        "operationId": "viaQueryKey",
+        "security": [
+          {
+            "key_query": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/c": {
+      "get": {
+        "operationId": "viaBasic",
+        "security": [
+          {
+            "basic_auth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/d": {
+      "get": {
+        "operationId": "viaPasswordFlow",
+        "security": [
+          {
+            "oauth_pw": [
+              "read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/e": {
+      "get": {
+        "operationId": "viaImplicit",
+        "security": [
+          {
+            "oauth_imp": [
+              "read"
+            ]
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/f": {
+      "get": {
+        "operationId": "viaUnknownFlow",
+        "security": [
+          {
+            "oauth_odd": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/g": {
+      "get": {
+        "operationId": "public",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    }
+  }
+}

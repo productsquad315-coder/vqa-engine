@@ -1,0 +1,85 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Uploads",
+    "version": "1.0.0"
+  },
+  "host": "files.example.test",
+  "schemes": [
+    "https"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "paths": {
+    "/documents/{docId}/attachment": {
+      "post": {
+        "operationId": "uploadAttachment",
+        "consumes": [
+          "multipart/form-data"
+        ],
+        "parameters": [
+          {
+            "name": "docId",
+            "in": "path",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "name": "note",
+            "in": "formData",
+            "type": "string"
+          },
+          {
+            "name": "labels",
+            "in": "formData",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
+          },
+          {
+            "name": "file",
+            "in": "formData",
+            "type": "file"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "stored",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "bytes": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/avatars": {
+      "post": {
+        "operationId": "uploadAvatar",
+        "consumes": [
+          "multipart/form-data"
+        ],
+        "parameters": [
+          {
+            "name": "avatar",
+            "in": "formData",
+            "type": "file",
+            "required": true
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "stored"
+          }
+        }
+      }
+    }
+  }
+}

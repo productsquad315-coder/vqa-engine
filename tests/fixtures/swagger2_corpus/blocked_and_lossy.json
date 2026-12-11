@@ -1,0 +1,136 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Lossy",
+    "version": "1.0.0"
+  },
+  "host": "lossy.example.test",
+  "schemes": [
+    "https"
+  ],
+  "consumes": [
+    "application/json"
+  ],
+  "produces": [
+    "application/json"
+  ],
+  "x-internal": true,
+  "paths": {
+    "/mixed": {
+      "post": {
+        "operationId": "mixedBodyAndForm",
+        "parameters": [
+          {
+            "name": "body",
+            "in": "body",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "extra",
+            "in": "formData",
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/two-bodies": {
+      "post": {
+        "operationId": "twoBodies",
+        "parameters": [
+          {
+            "name": "a",
+            "in": "body",
+            "schema": {
+              "type": "object"
+            }
+          },
+          {
+            "name": "b",
+            "in": "body",
+            "schema": {
+              "type": "object"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/animals": {
+      "get": {
+        "operationId": "listAnimals",
+        "x-codegen-request-body-name": "animal",
+        "schemes": [
+          "http"
+        ],
+        "parameters": [
+          {
+            "name": "kind",
+            "in": "query",
+            "type": "string",
+            "x-internal-note": "hide",
+            "x-example": "cat"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "animals",
+            "x-rate": 3,
+            "schema": {
+              "type": "array",
+              "items": {
+                "$ref": "#/definitions/Animal"
+              }
+            }
+          }
+        }
+      }
+    },
+    "/plain": {
+      "get": {
+        "operationId": "plain",
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Animal": {
+      "type": "object",
+      "discriminator": "kind",
+      "required": [
+        "kind"
+      ],
+      "properties": {
+        "kind": {
+          "type": "string"
+        },
+        "owner": {
+          "$ref": "#/definitions/Owner",
+          "x-nullable": true
+        }
+      }
+    },
+    "Owner": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

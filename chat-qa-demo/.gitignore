@@ -1,6 +1,0 @@
-runs/
-plan.json
-results.json
-
-# Real credentials in plaintext -- never commit this file.
-.secrets.yaml

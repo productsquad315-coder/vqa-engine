@@ -1,0 +1,162 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Legacy SOAP-ish REST",
+    "version": "1.0.0"
+  },
+  "host": "legacy.example.test",
+  "basePath": "/rest",
+  "schemes": [
+    "http"
+  ],
+  "x-legacy-gateway": "ibm",
+  "produces": [
+    "application/json",
+    "application/xml"
+  ],
+  "paths": {
+    "/search": {
+      "get": {
+        "operationId": "search",
+        "x-throttle": 10,
+        "parameters": [
+          {
+            "name": "csv",
+            "in": "query",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "csv"
+          },
+          {
+            "name": "ssv",
+            "in": "query",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "ssv"
+          },
+          {
+            "name": "tsv",
+            "in": "query",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "tsv"
+          },
+          {
+            "name": "pipes",
+            "in": "query",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "pipes"
+          },
+          {
+            "name": "multi",
+            "in": "query",
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "collectionFormat": "multi"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "hits",
+            "examples": {
+              "text/csv": "a,b"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "total": {
+                  "type": "integer"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lookup/{codes}": {
+      "get": {
+        "operationId": "lookupByCodes",
+        "parameters": [
+          {
+            "name": "codes",
+            "in": "path",
+            "required": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "pipes"
+          },
+          {
+            "name": "X-Trace",
+            "in": "header",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "tsv"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/blocked/header-multi": {
+      "get": {
+        "operationId": "requiredHeaderMulti",
+        "parameters": [
+          {
+            "name": "X-Many",
+            "in": "header",
+            "required": true,
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    },
+    "/dropped/header-multi": {
+      "get": {
+        "operationId": "optionalHeaderMulti",
+        "parameters": [
+          {
+            "name": "X-Many",
+            "in": "header",
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "collectionFormat": "multi"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "ok"
+          }
+        }
+      }
+    }
+  }
+}

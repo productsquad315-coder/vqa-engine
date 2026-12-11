@@ -1,0 +1,11 @@
+version: 2
+updates:
+  - package-ecosystem: "pip"
+    directory: "/"
+    schedule:
+      interval: "weekly"
+    # Dependencies here are pinned to exact versions deliberately -- the
+    # engine's determinism guarantee (same input, same test list, every time)
+    # depends on them. Dependabot should open PRs for a maintainer to review
+    # and bump by hand -- never auto-merge.
+    open-pull-requests-limit: 10

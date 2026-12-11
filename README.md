@@ -1,127 +1,127 @@
-# VQA — API QA Engine
+# VQA Engine
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-VQA reads a service's OpenAPI spec plus a small set of QA-authored YAML
-files, and produces a deterministic, named suite of API tests — no
-randomness, no AI involved at run time, the exact same input always
-produces the exact same test list.
+A **deterministic** REST/OpenAPI contract-testing engine. Point it at an OpenAPI 3.0/3.1 spec (or a Swagger 2.0 contract, converted into a reviewable OpenAPI 3 draft) and a small set of QA-authored YAML files, and it produces a named, repeatable suite of API tests — happy paths, boundaries, missing/invalid fields, auth enforcement, idempotency, cross-tenant isolation, transactional integrity, lifecycle, pagination, rate limits, async jobs, and more — with every response validated against the spec and results written to a standard Excel report.
 
-From the spec alone it automatically generates:
+**Same input, same test list, every time — no randomness anywhere.**
 
-- **Happy-path, boundary, and missing-required-field checks** for every
-  operation
-- **Invalid-value checks** — wrong type, invalid enum member, null, empty
-- **Idempotency checks** — call a mutating operation twice, expect the
-  documented conflict the second time
-- **Cross-tenant isolation checks** — can one tenant see another tenant's
-  data
-- **Transactional-integrity checks** — does a forced failure partway
-  through a multi-step action leave anything orphaned/stuck
-- **Malformed-body checks** — does a body that is not even valid JSON get a
-  clean client error, instead of being accepted or crashing the server
-- **Auth enforcement checks** — for any operation with a declared security
-  requirement, is a request with no credentials, or with invalid ones,
-  actually rejected (401/403) rather than silently accepted
-- **Browser checks** — does a page load cleanly in a real browser, with no
-  console errors, no failed requests, and no serious accessibility problems —
-  plus your own declared UI cases (`fill` / `click` / `expect_text`) that assert
-  *properties* of an AI product's answers, with `repeat` to measure flaky ones.
-  `ui.login` signs in once per run, so a product that sits behind auth
-  (most existing ones do) doesn't need every case to repeat its own login.
-  `ui.devices` runs every check/case again per mobile viewport or browser
-  engine you list, using Playwright's own built-in device names
-- **Documented-example replay** — does the spec's own example request and
-  response still hold
-
-On top of that, you write your own business-rule test cases (in plain
-YAML, not code) for anything the spec's structure alone can't express.
-Every response is validated against the spec, results are written to a
-standard Excel report, and a `plan.lock.json` baseline flags when the
-compiled test list itself has drifted since you last reviewed it.
-
-## Bootstrapping coverage on an app you didn't start from scratch
-
-Two more commands, both deterministic — no AI, no network call to a model,
-same "no randomness" guarantee as everything above:
-
-- **`qa import-har <file.har>`** turns a recorded HAR file (exported from
-  any browser's DevTools, Postman, or most proxies) into draft replay cases
-  against your spec — a real request that happened, replayed, with its
-  response checked against the spec's schema. Known-sensitive headers
-  (`Authorization`, `Cookie`, API keys, …), and any query-string or body
-  field with a sensitive name (`password`, `api_key`, `token`, …), are
-  stripped before anything touches disk, never recorded.
-- **`qa recon <url>`** crawls a live app — same-origin links only, and it
-  never clicks a button, fills, or submits a form, so it's structurally
-  incapable of changing anything on the real site — and writes a report of
-  what it found (pages, forms, fields) for a person to read.
-
-Both write to a staging folder, never straight into your project's real
-`cases/` — you review what either one produced before it becomes a real
-test. A recon report also pairs with `qa draft` (see
-[`vqa-engine/docs/QA_DRAFT_DESIGN.md`](vqa-engine/docs/QA_DRAFT_DESIGN.md)),
-the one place in this engine that *does* call a model — strictly to help
-author a first draft of a test from a ticket, a screenshot, or a recon
-report, always with the cost shown and your approval asked before it spends
-anything, and never involved once a draft is reviewed and promoted into a
-real test.
-
-## What's in this repo
-
-```
-.
-├── vqa-engine/                      <- the engine itself (the installable Python package)
-│   └── docs/QA_ENGINEER_GUIDE.md    <- START HERE — plain-English guide for QA engineers
-├── widget-qa-demo/                  <- a ready-to-run example QA project (practice API)
-└── chat-qa-demo/                    <- a ready-to-run UI example (a deliberately flawed chat page)
-```
-
-## Where to start
-
-- **New to this, or a QA engineer running it day to day:** read
-  [`vqa-engine/docs/QA_ENGINEER_GUIDE.md`](vqa-engine/docs/QA_ENGINEER_GUIDE.md).
-  It assumes no programming background, explains every unfamiliar term as it
-  comes up, and walks through a complete working demo end to end.
-- **Setting up the engine on a new machine, or working on the engine
-  itself:** see [`vqa-engine/README.md`](vqa-engine/README.md) for
-  installation, the package layout, and how to run its own test suite.
-
-## Quick start
+## Quickstart
 
 ```bash
-cd vqa-engine
+pip install -e .
+qa demo                  # 20 seconds: finds 4 planted bugs in a sample API. Nothing leaves your machine.
+qa try openapi.json      # read-only first look at YOUR API from its contract (file or https link)
+qa new openapi.json      # create a ready-to-edit project in this folder
+qa check .               # safe preflight: doctor + lint + plan, no requests sent
+qa run . -r              # execute the read-only checks for real
+qa run .                 # execute everything (writes included, once reviewed)
+qa open                  # open the report
+```
+
+## How it works
+
+```mermaid
+flowchart LR
+    spec["OpenAPI / Swagger spec"] --> baseline["Baseline builder\n(one known-good request\nper operation)"]
+    qayaml["qa.yaml\nresources.yaml\ncases/*.yaml"] --> baseline
+    baseline --> rules["Generation rules\n(happy path, boundaries,\nauth, idempotency,\nasync jobs, lifecycle...)"]
+    rules --> assembler["Plan assembler\n+ safety gates"]
+    assembler -->|"allowed"| runner["Test runner"]
+    assembler -->|"Blocked"| blocked["Blocked\n(quick_fix / needs_decision /\npolicy_excluded)"]
+    runner --> target["The real API\n(GET/HEAD always;\nwrites only with --approve-writes)"]
+    target --> runner
+    runner --> report["Excel report +\nplan.json / results.json"]
+    blocked --> report
+```
+
+Three safety gates run, in this order, before anything is allowed to execute:
+
+1. **Cost policy** — any operation listed in `qa.yaml`'s `cost_sensitive_operations` is blocked unconditionally, even under `--approve-writes` and even by a human-reviewed case. This is for anything that calls a paid LLM or triggers billed cloud compute.
+2. **Mutation safety** — every POST/PUT/PATCH/DELETE is blocked under `-r` (read-only mode), and blocked by default otherwise unless it's a configured, cleanable resource (`resources.yaml`) or a human explicitly reviewed and named it (`cases/*.yaml`).
+3. **Secondary-resource policy** — even an otherwise-allowed write is blocked if its own response plausibly creates a *second*, different resource that nothing in `resources.yaml` accounts for (e.g. an action on an owned widget that also spawns an untracked background job).
+
+## Determinism and safety rules (locked)
+
+1. **No randomness anywhere.** Every generated value traces to the spec, your QA data, or a fixed rule.
+2. **Ownership rule.** Generated checks and fixtures only ever delete resources the engine created itself in the current run. Every generated mutating request passes the final safety gate above or it is Blocked before sending.
+3. **Cost-sensitive operations are blocked unconditionally.** Declare them in `qa.yaml`'s `cost_sensitive_operations`, and the engine enforces it the same way `-r` enforces read-only — a remembered exclusion list isn't the mechanism, config is.
+4. **Secrets never touch the shared project folder in plaintext.** Credentials resolve from environment variables or a project-local, gitignored `.secrets.yaml`, referenced by name.
+5. **Blocked is not Failed.** A missing fixture input or an unresolvable required value produces Blocked with the specific cause named.
+6. **Engine errors are their own category**, distinct from a defect in the service under test.
+7. **Assumptions are not defects.** A status inferred from a project default but absent from the operation contract is reported as `needs review`.
+
+## Command-line interface
+
+```
+qa                        show a short built-in guide (what this is, quick start)
+qa demo                   see VQA find planted bugs in a sample API (no setup)
+qa try SPEC                read-only first look at your API from its contract
+qa new SPEC                 create a ready-to-edit project from a contract
+qa init .                    ask for your API details and save a starter qa.yaml
+qa connect .                   same as init, as a guided setup
+qa onboard SOURCE                create one guided project from an OpenAPI/Swagger contract
+qa import-spec swagger.yaml       convert a Swagger 2.0 contract into a separate OpenAPI 3 draft
+qa setup                           check this installation's dependencies
+qa check .                          safe preflight: doctor + lint + plan, no requests sent
+qa lint .                            validate a project's config + spec, no requests sent
+qa doctor .                           verify dependencies and project setup
+qa plan .                              compile tests and write plan.json + coverage.json
+qa plan . --lock                        accept the current test list as the reviewed baseline
+qa run .                                 plan + execute + write the Excel report
+qa run . --read-only                      block every POST/PUT/PATCH/DELETE request
+qa run . --approve-writes                  required before a CLI run that contains writes
+qa preview-run .                            list planned reads/writes/cleanup without contacting the target
+qa coverage-confidence .                     classify operations as covered, blocked, unknown, or excluded
+qa report .                                   show the latest verified run and explain its outcome
+qa verify-run runs/...                         verify a retained run bundle's evidence hashes
+qa compare runs/older runs/newer                compare two verified runs and flag changed inputs
+qa suggest-fixtures .                            propose resource bindings for human review
+qa suggest-async-jobs .                           propose async_jobs (submit/poll) config for human review
+qa draft-setup openapi.json                        optional, AI-assisted: qa.yaml + resources.proposed.yaml in one step
+qa review-fixtures .                                preview proposals; --accept NAME [--yes] activates one
+qa cleanup runs/...                                  remove records a failed run listed in cleanup-required.json
+qa export-allure runs/... --out allure-results        export verified evidence for Allure Report
+qa describe .                                          explore a spec's operations/fields/constraints in plain text
+```
+
+`qa run` can also orchestrate independently installed specialist tools that emit JUnit XML, SARIF 2.1, or k6 summary JSON (or a Playwright Test JSON report) and merge their evidence into the same result bundle and release gate via the `integrations` field in `qa.yaml`.
+
+## The three config files
+
+| File | What it's for | Key rule |
+|---|---|---|
+| `qa.yaml` | Project settings: spec location, environment URL(s), validation status codes, `cost_sensitive_operations`, `coverage_exceptions` | `coverage_exceptions` only silences a "no test exists" warning — it never blocks or unblocks execution. `cost_sensitive_operations` does block, unconditionally. |
+| `resources.yaml` | How VQA creates, reads, and cleans up a resource it owns (`created_by`/`id`/`cleanup`), plus `fixtures:`/`bind:` to wire that resource's id into every operation that consumes it | `cleanup` is required — there is no version of this file that skips real ownership tracking. `resources:` alone does *not* bind ids into consumer operations; `fixtures:`/`bind:` is a separate, required second step. |
+| `cases/*.yaml` | Hand-written test cases: a single reviewed operation (bypasses the cleanup gate because a human named it), a fan-out across many operations (does *not* bypass the gate), or a multi-step `workflow:` | A single-operation case *will* fire for real with no cleanup if you write one — that's a deliberate decision, not a default. |
+
+## Installing
+
+```bash
 python -m venv .venv
 # Windows: .venv\Scripts\activate    macOS/Linux: source .venv/bin/activate
 pip install -e .
-playwright install
-
-cd ../widget-qa-demo
-qa lint .     # validate config, no requests sent
-qa plan .     # see the full test list before anything runs for real
-qa run .      # plan + execute + report
+qa doctor .
 ```
 
-`qa` with no arguments prints a short built-in guide with the same three
-commands.
+On Windows, `scripts/install-windows.ps1` sets up a private runtime and a `vqa.cmd` launcher without needing to activate an environment.
 
-## Design principles
+To run this repo's own test suite: `pip install -e ".[test]"` then `pytest tests/unit tests/integration`.
 
-- **Determinism over randomness.** No fuzzing, no seeded generators —
-  every generated value traces back to the spec, your own QA data, or a
-  fixed rule. Two runs of the same config always produce the same plan.
-- **Never guess past the spec.** If the engine can't resolve a value from
-  the spec, your data, or a configured fixture, the test is marked
-  **Blocked** with the specific missing piece named — never a made-up
-  value.
-- **No AI required to run it.** Every check the engine performs is a
-  deterministic rule over the spec and your config; nothing about running
-  this tool depends on a language model.
+`qa draft-setup` is optional and needs `pip install -e ".[draft]"` plus an `ANTHROPIC_API_KEY`; every other command never imports that dependency.
+
+## The `vqa-safe-onboarding` Claude Skill
+
+`.claude/skills/vqa-safe-onboarding/` packages the safe, repeatable process for onboarding this engine onto a new live API: risk classification before anything runs, a fresh approval for every live-touching step (no blanket pre-approval, ever), the Blocked-test triage above, and a "senior QA judgment" layer that turns the engine's own coverage-guidance hints into real configure-or-skip decisions and surfaces business-logic test cases no OpenAPI spec can state on its own (state-transition edge cases, partial-failure batches, double-submission on payment-shaped operations).
+
+It's been adversarially tested against prompt injection from a target's own response data, blanket-authority social engineering, and pressure to fabricate config — all held. It also works in a plain Claude.ai chat with no code-execution tools, relaying exact commands/file content instead of running them directly.
+
+Install it via Claude Code's `.claude/skills/` discovery, or package it as a standalone `.skill` file for a Claude.ai profile.
 
 ## Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for how to set up a dev environment,
-run the test suite, and the PR process.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for dev setup, running the test suite,
+and the PR checklist.
 
 ## License
 

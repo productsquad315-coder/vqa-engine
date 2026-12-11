@@ -1,0 +1,4131 @@
+{
+ "results": [
+  {
+   "actual_status": 415,
+   "cause": "contract mismatch",
+   "elapsed_ms": 285.9168999711983,
+   "error": "Unknown response http status: 415",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 415"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 200, got 415"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 200,
+   "metadata": {
+    "endpoint": "POST /pet/{petId}/uploadImage",
+    "expectation_source": "single declared success response",
+    "input_sources": {
+     "body": {
+      "origin": "constant: object default (required fields)",
+      "source": "constant"
+     },
+     "path.petId": {
+      "origin": "resource fixture: pet",
+      "source": "fixture"
+     }
+    },
+    "module": "pet",
+    "mutation_policy": "mutates fixture-owned resource(s): pet"
+   },
+   "operation_id": "uploadFile",
+   "request": {
+    "body": {},
+    "headers": {},
+    "path": {
+     "petId": 9223372036854775807
+    },
+    "query": {}
+   },
+   "response": {
+    "body": "{\"code\": 415, \"message\": \"com.sun.jersey.api.MessageException: A message body reader for Java class com.sun.jersey.multipart.FormDataMultiPart, and Java type class com.sun.jersey.multipart.FormDataMultiPart, and MIME media type application/octet-stream was not found.\\nThe registered message body rea...(trimmed)",
+    "status": 415
+   },
+   "rule": "G1",
+   "status": "Fail",
+   "test_id": "uploadFile.happy"
+  },
+  {
+   "actual_status": 415,
+   "cause": "contract mismatch",
+   "elapsed_ms": 693.7811999814585,
+   "error": "Unknown response http status: 415",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 415"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 415"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /pet/{petId}/uploadImage",
+    "expectation_source": "project validation_error_status=400; status is not declared by this operation",
+    "expectation_trusted": false,
+    "field": "body",
+    "module": "pet",
+    "mutation_policy": "operation mutates a configured fixture-owned resource",
+    "variant": "wrong_type"
+   },
+   "operation_id": "uploadFile",
+   "request": {
+    "body": "not_an_object",
+    "headers": {},
+    "path": {
+     "petId": 9223372036854775807
+    },
+    "query": {}
+   },
+   "response": {
+    "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><apiResponse><type>unknown</type></apiResponse>",
+    "status": 415
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "uploadFile.invalid.body.wrong_type"
+  },
+  {
+   "actual_status": 415,
+   "cause": "contract mismatch",
+   "elapsed_ms": 571.6798000503331,
+   "error": "Unknown response http status: 415",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 415"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 200, got 415"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 200,
+   "metadata": {
+    "endpoint": "POST /pet/{petId}/uploadImage",
+    "expectation_source": "declared HTTP 200 response",
+    "expectation_trusted": true,
+    "field": "body",
+    "module": "pet",
+    "mutation_policy": "operation mutates a configured fixture-owned resource",
+    "variant": "omitted"
+   },
+   "operation_id": "uploadFile",
+   "request": {
+    "body": null,
+    "headers": {},
+    "path": {
+     "petId": 9223372036854775807
+    },
+    "query": {}
+   },
+   "response": {
+    "body": "{\"code\": 415, \"message\": \"com.sun.jersey.api.MessageException: A message body reader for Java class com.sun.jersey.multipart.FormDataMultiPart, and Java type class com.sun.jersey.multipart.FormDataMultiPart, and MIME media type application/octet-stream was not found.\\nThe registered message body rea...(trimmed)",
+    "status": 415
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "uploadFile.invalid.body.omitted"
+  },
+  {
+   "actual_status": 500,
+   "cause": "contract mismatch",
+   "elapsed_ms": 297.8514000424184,
+   "error": "Unknown response http status: 500",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 500"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 200, got 500"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 200,
+   "metadata": {
+    "endpoint": "POST /pet/{petId}/uploadImage",
+    "expectation_source": "declared HTTP 200 response",
+    "expectation_trusted": true,
+    "field": "body.additionalMetadata",
+    "module": "pet",
+    "mutation_policy": "operation mutates a configured fixture-owned resource",
+    "optional": true,
+    "variant": "empty"
+   },
+   "operation_id": "uploadFile",
+   "request": {
+    "body": {
+     "additionalMetadata": ""
+    },
+    "headers": {},
+    "path": {
+     "petId": 9223372036854775807
+    },
+    "query": {}
+   },
+   "response": {
+    "body": "<html>\n<head>\n<meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"/>\n<title>Error 500 Internal Server Error</title>\n</head>\n<body><h2>HTTP ERROR 500</h2>\n<p>Problem accessing /v2/pet/9223372036854775807/uploadImage. Reason:\n<pre>    Internal Server Error</pre></p><hr><i><small>Powered by Jetty://</small></i><hr/>\n\n</body>\n</html>\n",
+    "status": 500
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "uploadFile.invalid.body.additionalMetadata.empty"
+  },
+  {
+   "actual_status": 200,
+   "cause": "contract mismatch",
+   "elapsed_ms": 282.2079000179656,
+   "error": "Unknown response http status: 200",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 200"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /pet",
+    "expectation_source": "project validation_error_status=400; status is not declared by this operation",
+    "expectation_trusted": false,
+    "field": "body.name",
+    "module": "pet",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup"
+   },
+   "operation_id": "addPet",
+   "request": {
+    "body": {
+     "photoUrls": [
+      "qa_photoUrls"
+     ]
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "id": 9223372036854775807,
+     "photoUrls": [
+      "qa_photoUrls"
+     ],
+     "tags": []
+    },
+    "status": 200
+   },
+   "rule": "G3",
+   "status": "Fail",
+   "test_id": "addPet.required.body.name"
+  },
+  {
+   "actual_status": 200,
+   "cause": "contract mismatch",
+   "elapsed_ms": 280.7918000034988,
+   "error": "Unknown response http status: 200",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 200"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /pet",
+    "expectation_source": "project validation_error_status=400; status is not declared by this operation",
+    "expectation_trusted": false,
+    "field": "body.photoUrls",
+    "module": "pet",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup"
+   },
+   "operation_id": "addPet",
+   "request": {
+    "body": {
+     "name": "doggie"
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "id": 9223372036854775807,
+     "name": "doggie",
+     "photoUrls": [],
+     "tags": []
+    },
+    "status": 200
+   },
+   "rule": "G3",
+   "status": "Fail",
+   "test_id": "addPet.required.body.photoUrls"
+  },
+  {
+   "actual_status": 415,
+   "cause": "contract mismatch",
+   "elapsed_ms": 282.3209000052884,
+   "error": "Unknown response http status: 415",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 415"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 415"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /pet",
+    "expectation_source": "project validation_error_status=400; status is not declared by this operation",
+    "expectation_trusted": false,
+    "field": "body",
+    "module": "pet",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup"
+   },
+   "operation_id": "addPet",
+   "request": {
+    "body": null,
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": "{\"code\": 415, \"message\": \"com.sun.jersey.api.MessageException: A message body reader for Java class io.swagger.sample.model.Pet, and Java type class io.swagger.sample.model.Pet, and MIME media type application/octet-stream was not found.\\nThe registered message body readers compatible with the MIME ...(trimmed)",
+    "status": 415
+   },
+   "rule": "G3",
+   "status": "Fail",
+   "test_id": "addPet.required.body"
+  },
+  {
+   "actual_status": 200,
+   "cause": "contract mismatch",
+   "elapsed_ms": 402.4531000177376,
+   "error": "Unknown response http status: 200",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 200"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /pet",
+    "expectation_source": "project validation_error_status=400; status is not declared by this operation",
+    "expectation_trusted": false,
+    "field": "body.name",
+    "module": "pet",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "variant": "wrong_type"
+   },
+   "operation_id": "addPet",
+   "request": {
+    "body": {
+     "name": 12345,
+     "photoUrls": [
+      "qa_photoUrls"
+     ]
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "id": 9223372036854775807,
+     "name": "12345",
+     "photoUrls": [
+      "qa_photoUrls"
+     ],
+     "tags": []
+    },
+    "status": 200
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "addPet.invalid.body.name.wrong_type"
+  },
+  {
+   "actual_status": 200,
+   "cause": "contract mismatch",
+   "elapsed_ms": 282.7269000117667,
+   "error": "Unknown response http status: 200",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 200"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /pet",
+    "expectation_source": "project validation_error_status=400; status is not declared by this operation",
+    "expectation_trusted": false,
+    "field": "body.name",
+    "module": "pet",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "variant": "null"
+   },
+   "operation_id": "addPet",
+   "request": {
+    "body": {
+     "name": null,
+     "photoUrls": [
+      "qa_photoUrls"
+     ]
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "id": 9223372036854775807,
+     "photoUrls": [
+      "qa_photoUrls"
+     ],
+     "tags": []
+    },
+    "status": 200
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "addPet.invalid.body.name.null"
+  },
+  {
+   "actual_status": 500,
+   "cause": "contract mismatch",
+   "elapsed_ms": 569.8155999998562,
+   "error": "Unknown response http status: 500",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 500"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 500"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /pet",
+    "expectation_source": "project validation_error_status=400; status is not declared by this operation",
+    "expectation_trusted": false,
+    "field": "body.photoUrls",
+    "module": "pet",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "variant": "wrong_type"
+   },
+   "operation_id": "addPet",
+   "request": {
+    "body": {
+     "name": "doggie",
+     "photoUrls": "not_an_array"
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "code": 500,
+     "message": "something bad happened",
+     "type": "unknown"
+    },
+    "status": 500
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "addPet.invalid.body.photoUrls.wrong_type"
+  },
+  {
+   "actual_status": 200,
+   "cause": "contract mismatch",
+   "elapsed_ms": 375.16980001237243,
+   "error": "Unknown response http status: 200",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 200"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /pet",
+    "expectation_source": "project validation_error_status=400; status is not declared by this operation",
+    "expectation_trusted": false,
+    "field": "body.photoUrls",
+    "module": "pet",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "variant": "null"
+   },
+   "operation_id": "addPet",
+   "request": {
+    "body": {
+     "name": "doggie",
+     "photoUrls": null
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "id": 9223372036854775807,
+     "name": "doggie",
+     "tags": []
+    },
+    "status": 200
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "addPet.invalid.body.photoUrls.null"
+  },
+  {
+   "actual_status": 415,
+   "cause": "contract mismatch",
+   "elapsed_ms": 537.7338000107557,
+   "error": "Unknown response http status: 415",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 415"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 415"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /pet",
+    "expectation_source": "project validation_error_status=400; status is not declared by this operation",
+    "expectation_trusted": false,
+    "field": "body",
+    "module": "pet",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "variant": "wrong_type"
+   },
+   "operation_id": "addPet",
+   "request": {
+    "body": "not_an_object",
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><apiResponse><type>unknown</type></apiResponse>",
+    "status": 415
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "addPet.invalid.body.wrong_type"
+  },
+  {
+   "actual_status": 415,
+   "cause": "contract mismatch",
+   "elapsed_ms": 528.3717000274919,
+   "error": "Unknown response http status: 415",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 415"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 415"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /pet",
+    "expectation_source": "project validation_error_status=400; status is not declared by this operation",
+    "expectation_trusted": false,
+    "field": "body",
+    "module": "pet",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "variant": "null"
+   },
+   "operation_id": "addPet",
+   "request": {
+    "body": null,
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": "{\"code\": 415, \"message\": \"com.sun.jersey.api.MessageException: A message body reader for Java class io.swagger.sample.model.Pet, and Java type class io.swagger.sample.model.Pet, and MIME media type application/octet-stream was not found.\\nThe registered message body readers compatible with the MIME ...(trimmed)",
+    "status": 415
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "addPet.invalid.body.null"
+  },
+  {
+   "actual_status": 500,
+   "cause": "contract mismatch",
+   "elapsed_ms": 287.8964000265114,
+   "error": "Unknown response http status: 500",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 500"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 500"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /pet",
+    "expectation_source": "project validation_error_status=400; status is not declared by this operation",
+    "expectation_trusted": false,
+    "field": "body.id",
+    "module": "pet",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "optional": true,
+    "variant": "wrong_type"
+   },
+   "operation_id": "addPet",
+   "request": {
+    "body": {
+     "id": "not_an_integer",
+     "name": "doggie",
+     "photoUrls": [
+      "qa_photoUrls"
+     ]
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "code": 500,
+     "message": "something bad happened",
+     "type": "unknown"
+    },
+    "status": 500
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "addPet.invalid.body.id.wrong_type"
+  },
+  {
+   "actual_status": 200,
+   "cause": "contract mismatch",
+   "elapsed_ms": 280.5126000312157,
+   "error": "Unknown response http status: 200",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 200"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /pet",
+    "expectation_source": "project validation_error_status=400; status is not declared by this operation",
+    "expectation_trusted": false,
+    "field": "body.id",
+    "module": "pet",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "optional": true,
+    "variant": "null"
+   },
+   "operation_id": "addPet",
+   "request": {
+    "body": {
+     "id": null,
+     "name": "doggie",
+     "photoUrls": [
+      "qa_photoUrls"
+     ]
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "id": 9223372036854775807,
+     "name": "doggie",
+     "photoUrls": [
+      "qa_photoUrls"
+     ],
+     "tags": []
+    },
+    "status": 200
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "addPet.invalid.body.id.null"
+  },
+  {
+   "actual_status": 500,
+   "cause": "contract mismatch",
+   "elapsed_ms": 282.8923999913968,
+   "error": "Unknown response http status: 500",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 500"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 500"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /pet",
+    "expectation_source": "project validation_error_status=400; status is not declared by this operation",
+    "expectation_trusted": false,
+    "field": "body.category",
+    "module": "pet",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "optional": true,
+    "variant": "wrong_type"
+   },
+   "operation_id": "addPet",
+   "request": {
+    "body": {
+     "category": "not_an_object",
+     "name": "doggie",
+     "photoUrls": [
+      "qa_photoUrls"
+     ]
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "code": 500,
+     "message": "something bad happened",
+     "type": "unknown"
+    },
+    "status": 500
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "addPet.invalid.body.category.wrong_type"
+  },
+  {
+   "actual_status": 200,
+   "cause": "contract mismatch",
+   "elapsed_ms": 572.9562999913469,
+   "error": "Unknown response http status: 200",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 200"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /pet",
+    "expectation_source": "project validation_error_status=400; status is not declared by this operation",
+    "expectation_trusted": false,
+    "field": "body.category",
+    "module": "pet",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "optional": true,
+    "variant": "null"
+   },
+   "operation_id": "addPet",
+   "request": {
+    "body": {
+     "category": null,
+     "name": "doggie",
+     "photoUrls": [
+      "qa_photoUrls"
+     ]
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "id": 9223372036854775807,
+     "name": "doggie",
+     "photoUrls": [
+      "qa_photoUrls"
+     ],
+     "tags": []
+    },
+    "status": 200
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "addPet.invalid.body.category.null"
+  },
+  {
+   "actual_status": 500,
+   "cause": "contract mismatch",
+   "elapsed_ms": 291.7328999610618,
+   "error": "Unknown response http status: 500",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 500"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 500"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /pet",
+    "expectation_source": "project validation_error_status=400; status is not declared by this operation",
+    "expectation_trusted": false,
+    "field": "body.tags",
+    "module": "pet",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "optional": true,
+    "variant": "wrong_type"
+   },
+   "operation_id": "addPet",
+   "request": {
+    "body": {
+     "name": "doggie",
+     "photoUrls": [
+      "qa_photoUrls"
+     ],
+     "tags": "not_an_array"
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "code": 500,
+     "message": "something bad happened",
+     "type": "unknown"
+    },
+    "status": 500
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "addPet.invalid.body.tags.wrong_type"
+  },
+  {
+   "actual_status": 200,
+   "cause": "contract mismatch",
+   "elapsed_ms": 281.9333000225015,
+   "error": "Unknown response http status: 200",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 200"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /pet",
+    "expectation_source": "project validation_error_status=400; status is not declared by this operation",
+    "expectation_trusted": false,
+    "field": "body.tags",
+    "module": "pet",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "optional": true,
+    "variant": "null"
+   },
+   "operation_id": "addPet",
+   "request": {
+    "body": {
+     "name": "doggie",
+     "photoUrls": [
+      "qa_photoUrls"
+     ],
+     "tags": null
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "id": 9223372036854775807,
+     "name": "doggie",
+     "photoUrls": [
+      "qa_photoUrls"
+     ]
+    },
+    "status": 200
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "addPet.invalid.body.tags.null"
+  },
+  {
+   "actual_status": 200,
+   "cause": "contract mismatch",
+   "elapsed_ms": 396.1129999952391,
+   "error": "Unknown response http status: 200",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 200"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /pet",
+    "expectation_source": "project validation_error_status=400; status is not declared by this operation",
+    "expectation_trusted": false,
+    "field": "body.status",
+    "module": "pet",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "optional": true,
+    "variant": "wrong_type"
+   },
+   "operation_id": "addPet",
+   "request": {
+    "body": {
+     "name": "doggie",
+     "photoUrls": [
+      "qa_photoUrls"
+     ],
+     "status": 12345
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "id": 9223372036854775807,
+     "name": "doggie",
+     "photoUrls": [
+      "qa_photoUrls"
+     ],
+     "status": "12345",
+     "tags": []
+    },
+    "status": 200
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "addPet.invalid.body.status.wrong_type"
+  },
+  {
+   "actual_status": 200,
+   "cause": "contract mismatch",
+   "elapsed_ms": 554.312199994456,
+   "error": "Unknown response http status: 200",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 200"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /pet",
+    "expectation_source": "project validation_error_status=400; status is not declared by this operation",
+    "expectation_trusted": false,
+    "field": "body.status",
+    "module": "pet",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "optional": true,
+    "variant": "invalid_enum"
+   },
+   "operation_id": "addPet",
+   "request": {
+    "body": {
+     "name": "doggie",
+     "photoUrls": [
+      "qa_photoUrls"
+     ],
+     "status": "__not_a_valid_enum_value__"
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "id": 9223372036854775807,
+     "name": "doggie",
+     "photoUrls": [
+      "qa_photoUrls"
+     ],
+     "status": "__not_a_valid_enum_value__",
+     "tags": []
+    },
+    "status": 200
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "addPet.invalid.body.status.invalid_enum"
+  },
+  {
+   "actual_status": 200,
+   "cause": "contract mismatch",
+   "elapsed_ms": 551.4512999798171,
+   "error": "Unknown response http status: 200",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 200"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /pet",
+    "expectation_source": "project validation_error_status=400; status is not declared by this operation",
+    "expectation_trusted": false,
+    "field": "body.status",
+    "module": "pet",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "optional": true,
+    "variant": "null"
+   },
+   "operation_id": "addPet",
+   "request": {
+    "body": {
+     "name": "doggie",
+     "photoUrls": [
+      "qa_photoUrls"
+     ],
+     "status": null
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "id": 9223372036854775807,
+     "name": "doggie",
+     "photoUrls": [
+      "qa_photoUrls"
+     ],
+     "tags": []
+    },
+    "status": 200
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "addPet.invalid.body.status.null"
+  },
+  {
+   "actual_status": 500,
+   "cause": "contract mismatch",
+   "elapsed_ms": 283.93510001478717,
+   "error": "Unknown response http status: 500",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 500"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected a status between 400 and 499, got 500"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": null,
+   "metadata": {
+    "endpoint": "POST /pet",
+    "expect": {
+     "status_range": [
+      400,
+      499
+     ]
+    },
+    "module": "pet",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "variant": "truncated"
+   },
+   "operation_id": "addPet",
+   "request": {
+    "body": "{\"broken\": ",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "code": 500,
+     "message": "something bad happened",
+     "type": "unknown"
+    },
+    "status": 500
+   },
+   "rule": "G12",
+   "status": "Fail",
+   "test_id": "addPet.malformed.truncated"
+  },
+  {
+   "actual_status": 500,
+   "cause": "contract mismatch",
+   "elapsed_ms": 643.257400020957,
+   "error": "Unknown response http status: 500",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 500"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected a status between 400 and 499, got 500"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": null,
+   "metadata": {
+    "endpoint": "POST /pet",
+    "expect": {
+     "status_range": [
+      400,
+      499
+     ]
+    },
+    "module": "pet",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "variant": "not_json"
+   },
+   "operation_id": "addPet",
+   "request": {
+    "body": "this is not json",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "code": 500,
+     "message": "something bad happened",
+     "type": "unknown"
+    },
+    "status": 500
+   },
+   "rule": "G12",
+   "status": "Fail",
+   "test_id": "addPet.malformed.not_json"
+  },
+  {
+   "actual_status": null,
+   "cause": "configuration",
+   "elapsed_ms": null,
+   "error": "PUT request has no reviewed VQA ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup",
+   "evidence": {
+    "readiness": {
+     "passed": false,
+     "reason": "PUT request has no reviewed VQA ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup"
+    },
+    "request_sent": false
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "PUT /pet",
+    "expectation_source": "required field plus declared HTTP 400 response",
+    "expectation_trusted": true,
+    "field": "body.name",
+    "module": "pet",
+    "mutation_policy": "PUT request has no reviewed VQA ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup"
+   },
+   "operation_id": "updatePet",
+   "request": {
+    "body": {
+     "photoUrls": [
+      "qa_photoUrls"
+     ]
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": null,
+   "rule": "G3",
+   "status": "Blocked",
+   "test_id": "updatePet.required.body.name"
+  },
+  {
+   "actual_status": null,
+   "cause": "configuration",
+   "elapsed_ms": null,
+   "error": "PUT request has no reviewed VQA ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup",
+   "evidence": {
+    "readiness": {
+     "passed": false,
+     "reason": "PUT request has no reviewed VQA ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup"
+    },
+    "request_sent": false
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "PUT /pet",
+    "expectation_source": "required field plus declared HTTP 400 response",
+    "expectation_trusted": true,
+    "field": "body.photoUrls",
+    "module": "pet",
+    "mutation_policy": "PUT request has no reviewed VQA ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup"
+   },
+   "operation_id": "updatePet",
+   "request": {
+    "body": {
+     "name": "doggie"
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": null,
+   "rule": "G3",
+   "status": "Blocked",
+   "test_id": "updatePet.required.body.photoUrls"
+  },
+  {
+   "actual_status": null,
+   "cause": "configuration",
+   "elapsed_ms": null,
+   "error": "PUT request has no reviewed VQA ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup",
+   "evidence": {
+    "readiness": {
+     "passed": false,
+     "reason": "PUT request has no reviewed VQA ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup"
+    },
+    "request_sent": false
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "PUT /pet",
+    "expectation_source": "required field plus declared HTTP 400 response",
+    "expectation_trusted": true,
+    "field": "body",
+    "module": "pet",
+    "mutation_policy": "PUT request has no reviewed VQA ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup"
+   },
+   "operation_id": "updatePet",
+   "request": {
+    "body": null,
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": null,
+   "rule": "G3",
+   "status": "Blocked",
+   "test_id": "updatePet.required.body"
+  },
+  {
+   "actual_status": 200,
+   "cause": "contract mismatch",
+   "elapsed_ms": 1588.8537999708205,
+   "error": "body.278: 'name' is a required property",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "body.278: 'name' is a required property"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": true,
+     "reason": null
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 200,
+   "metadata": {
+    "endpoint": "GET /pet/findByStatus",
+    "expectation_source": "single declared success response",
+    "input_sources": {
+     "query.status": {
+      "origin": "constant: array default (1 item)",
+      "source": "constant"
+     }
+    },
+    "module": "pet",
+    "mutation_policy": "read-only operation"
+   },
+   "operation_id": "findPetsByStatus",
+   "request": {
+    "body": null,
+    "headers": {},
+    "path": {},
+    "query": {
+     "status": [
+      "available"
+     ]
+    }
+   },
+   "response": {
+    "body": "[{\"category\": {\"id\": 1, \"name\": \"Dogs\"}, \"id\": 31252176, \"name\": \"Doggie\", \"photoUrls\": [\"https://example.com/photo1.jpg\"], \"status\": \"available\", \"tags\": [{\"id\": 1, \"name\": \"friendly\"}]}, {\"category\": {\"id\": 1, \"name\": \"Dogs\"}, \"id\": 12595256, \"name\": \"UpdatedName\", \"photoUrls\": [\"https://example.c...(trimmed)",
+    "status": 200
+   },
+   "rule": "G1",
+   "status": "Fail",
+   "test_id": "findPetsByStatus.happy"
+  },
+  {
+   "actual_status": 200,
+   "cause": "API behavior",
+   "elapsed_ms": 452.2300999960862,
+   "error": "expected status 400, got 200",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": true,
+     "reason": null
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "GET /pet/findByStatus",
+    "expectation_source": "required field plus declared HTTP 400 response",
+    "expectation_trusted": true,
+    "field": "query.status",
+    "module": "pet"
+   },
+   "operation_id": "findPetsByStatus",
+   "request": {
+    "body": null,
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": [],
+    "status": 200
+   },
+   "rule": "G3",
+   "status": "Fail",
+   "test_id": "findPetsByStatus.required.query.status"
+  },
+  {
+   "actual_status": 200,
+   "cause": "API behavior",
+   "elapsed_ms": 548.6119000124745,
+   "error": "expected status 400, got 200",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": true,
+     "reason": null
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "GET /pet/findByStatus",
+    "expectation_source": "declared HTTP 400 response",
+    "expectation_trusted": true,
+    "field": "query.status",
+    "module": "pet",
+    "variant": "invalid_enum"
+   },
+   "operation_id": "findPetsByStatus",
+   "request": {
+    "body": null,
+    "headers": {},
+    "path": {},
+    "query": {
+     "status": [
+      "__not_a_valid_enum_value__"
+     ]
+    }
+   },
+   "response": {
+    "body": [],
+    "status": 200
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "findPetsByStatus.invalid.query.status.invalid_enum"
+  },
+  {
+   "actual_status": 200,
+   "cause": null,
+   "elapsed_ms": 555.2384000038728,
+   "error": null,
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": true,
+     "reason": null
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": true,
+     "reason": null
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 200,
+   "metadata": {
+    "endpoint": "GET /pet/findByTags",
+    "expectation_source": "single declared success response",
+    "input_sources": {
+     "query.tags": {
+      "origin": "constant: array default (1 item)",
+      "source": "constant"
+     }
+    },
+    "module": "pet",
+    "mutation_policy": "read-only operation"
+   },
+   "operation_id": "findPetsByTags",
+   "request": {
+    "body": null,
+    "headers": {},
+    "path": {},
+    "query": {
+     "tags": [
+      "qa_tags"
+     ]
+    }
+   },
+   "response": {
+    "body": [],
+    "status": 200
+   },
+   "rule": "G1",
+   "status": "Pass",
+   "test_id": "findPetsByTags.happy"
+  },
+  {
+   "actual_status": 200,
+   "cause": "API behavior",
+   "elapsed_ms": 311.701999977231,
+   "error": "expected status 400, got 200",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": true,
+     "reason": null
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "GET /pet/findByTags",
+    "expectation_source": "required field plus declared HTTP 400 response",
+    "expectation_trusted": true,
+    "field": "query.tags",
+    "module": "pet"
+   },
+   "operation_id": "findPetsByTags",
+   "request": {
+    "body": null,
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": [],
+    "status": 200
+   },
+   "rule": "G3",
+   "status": "Fail",
+   "test_id": "findPetsByTags.required.query.tags"
+  },
+  {
+   "actual_status": 200,
+   "cause": "needs review",
+   "elapsed_ms": 318.2900999672711,
+   "error": "expected a status between 401 and 403, got 200",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": true,
+     "reason": null
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected a status between 401 and 403, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": null,
+   "metadata": {
+    "endpoint": "GET /pet/{petId}",
+    "expect": {
+     "status_range": [
+      401,
+      403
+     ]
+    },
+    "expectation_source": "default authentication-enforcement range 401-403; no matching response is declared",
+    "expectation_trusted": false,
+    "module": "pet",
+    "remove_headers": [
+     "api_key"
+    ],
+    "variant": "no_auth"
+   },
+   "operation_id": "getPetById",
+   "request": {
+    "body": null,
+    "headers": {},
+    "path": {
+     "petId": 9223372036854775807
+    },
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "id": 9223372036854775807,
+     "name": "doggie",
+     "photoUrls": [
+      "qa_photoUrls"
+     ],
+     "tags": []
+    },
+    "status": 200
+   },
+   "rule": "G13",
+   "status": "Fail",
+   "test_id": "getPetById.auth.no_auth"
+  },
+  {
+   "actual_status": 200,
+   "cause": "needs review",
+   "elapsed_ms": 294.0762999933213,
+   "error": "expected a status between 401 and 403, got 200",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": true,
+     "reason": null
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected a status between 401 and 403, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": null,
+   "metadata": {
+    "endpoint": "GET /pet/{petId}",
+    "expect": {
+     "status_range": [
+      401,
+      403
+     ]
+    },
+    "expectation_source": "default authentication-enforcement range 401-403; no matching response is declared",
+    "expectation_trusted": false,
+    "module": "pet",
+    "variant": "invalid_auth"
+   },
+   "operation_id": "getPetById",
+   "request": {
+    "body": null,
+    "headers": {
+     "api_key": "invalid-credential-for-testing"
+    },
+    "path": {
+     "petId": 9223372036854775807
+    },
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "id": 9223372036854775807,
+     "name": "doggie",
+     "photoUrls": [
+      "qa_photoUrls"
+     ],
+     "tags": []
+    },
+    "status": 200
+   },
+   "rule": "G13",
+   "status": "Fail",
+   "test_id": "getPetById.auth.invalid_auth"
+  },
+  {
+   "actual_status": 415,
+   "cause": "contract mismatch",
+   "elapsed_ms": 281.6493999562226,
+   "error": "Unknown response http status: 415",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 415"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 415"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /pet/{petId}",
+    "expectation_source": "project validation_error_status=400; status is not declared by this operation",
+    "expectation_trusted": false,
+    "field": "body",
+    "module": "pet",
+    "mutation_policy": "operation mutates a configured fixture-owned resource",
+    "variant": "wrong_type"
+   },
+   "operation_id": "updatePetWithForm",
+   "request": {
+    "body": "not_an_object",
+    "headers": {},
+    "path": {
+     "petId": 9223372036854775807
+    },
+    "query": {}
+   },
+   "response": {
+    "body": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><apiResponse><type>unknown</type></apiResponse>",
+    "status": 415
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "updatePetWithForm.invalid.body.wrong_type"
+  },
+  {
+   "actual_status": 200,
+   "cause": "needs review",
+   "elapsed_ms": 570.7511000218801,
+   "error": "expected a status between 401 and 403, got 200",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": true,
+     "reason": null
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected a status between 401 and 403, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": null,
+   "metadata": {
+    "endpoint": "GET /store/inventory",
+    "expect": {
+     "status_range": [
+      401,
+      403
+     ]
+    },
+    "expectation_source": "default authentication-enforcement range 401-403; no matching response is declared",
+    "expectation_trusted": false,
+    "module": "store",
+    "remove_headers": [
+     "api_key"
+    ],
+    "variant": "no_auth"
+   },
+   "operation_id": "getInventory",
+   "request": {
+    "body": null,
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": "{\"available\": 635, \"pending\": 44, \"sold\": 306, \"string\": 3, \"unavailable\": 1, \"\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957...(trimmed)",
+    "status": 200
+   },
+   "rule": "G13",
+   "status": "Fail",
+   "test_id": "getInventory.auth.no_auth"
+  },
+  {
+   "actual_status": 200,
+   "cause": "needs review",
+   "elapsed_ms": 560.515100019984,
+   "error": "expected a status between 401 and 403, got 200",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": true,
+     "reason": null
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected a status between 401 and 403, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": null,
+   "metadata": {
+    "endpoint": "GET /store/inventory",
+    "expect": {
+     "status_range": [
+      401,
+      403
+     ]
+    },
+    "expectation_source": "default authentication-enforcement range 401-403; no matching response is declared",
+    "expectation_trusted": false,
+    "module": "store",
+    "variant": "invalid_auth"
+   },
+   "operation_id": "getInventory",
+   "request": {
+    "body": null,
+    "headers": {
+     "api_key": "invalid-credential-for-testing"
+    },
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": "{\"available\": 635, \"pending\": 44, \"sold\": 306, \"string\": 3, \"unavailable\": 1, \"\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957f\\u957...(trimmed)",
+    "status": 200
+   },
+   "rule": "G13",
+   "status": "Fail",
+   "test_id": "getInventory.auth.invalid_auth"
+  },
+  {
+   "actual_status": 200,
+   "cause": null,
+   "elapsed_ms": 281.7572000203654,
+   "error": null,
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": true,
+     "reason": null
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": true,
+     "reason": null
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 200,
+   "metadata": {
+    "endpoint": "POST /store/order",
+    "expectation_source": "single declared success response",
+    "input_sources": {
+     "body": {
+      "origin": "constant: object default (required fields)",
+      "source": "constant"
+     }
+    },
+    "module": "store",
+    "mutation_policy": "creates VQA-owned resource 'order'; cleanup uses deleteOrder"
+   },
+   "operation_id": "placeOrder",
+   "request": {
+    "body": {},
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "complete": false,
+     "id": 8739296347731040179,
+     "petId": 0,
+     "quantity": 0
+    },
+    "status": 200
+   },
+   "rule": "G1",
+   "status": "Pass",
+   "test_id": "placeOrder.happy"
+  },
+  {
+   "actual_status": 415,
+   "cause": "contract mismatch",
+   "elapsed_ms": 282.469299971126,
+   "error": "Unknown response http status: 415",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 415"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 415"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /store/order",
+    "expectation_source": "required field plus declared HTTP 400 response",
+    "expectation_trusted": true,
+    "field": "body",
+    "module": "store",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup"
+   },
+   "operation_id": "placeOrder",
+   "request": {
+    "body": null,
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": "{\"code\": 415, \"message\": \"com.sun.jersey.api.MessageException: A message body reader for Java class io.swagger.sample.model.Order, and Java type class io.swagger.sample.model.Order, and MIME media type application/octet-stream was not found.\\nThe registered message body readers compatible with the M...(trimmed)",
+    "status": 415
+   },
+   "rule": "G3",
+   "status": "Fail",
+   "test_id": "placeOrder.required.body"
+  },
+  {
+   "actual_status": 415,
+   "cause": "contract mismatch",
+   "elapsed_ms": 439.46510000387207,
+   "error": "Unknown response http status: 415",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 415"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 415"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /store/order",
+    "expectation_source": "declared HTTP 400 response",
+    "expectation_trusted": true,
+    "field": "body",
+    "module": "store",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "variant": "wrong_type"
+   },
+   "operation_id": "placeOrder",
+   "request": {
+    "body": "not_an_object",
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": "{\"code\": 415, \"message\": \"com.sun.jersey.api.MessageException: A message body reader for Java class io.swagger.sample.model.Order, and Java type class io.swagger.sample.model.Order, and MIME media type application/octet-stream was not found.\\nThe registered message body readers compatible with the M...(trimmed)",
+    "status": 415
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "placeOrder.invalid.body.wrong_type"
+  },
+  {
+   "actual_status": 415,
+   "cause": "contract mismatch",
+   "elapsed_ms": 595.1993000344373,
+   "error": "Unknown response http status: 415",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 415"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 415"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /store/order",
+    "expectation_source": "declared HTTP 400 response",
+    "expectation_trusted": true,
+    "field": "body",
+    "module": "store",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "variant": "null"
+   },
+   "operation_id": "placeOrder",
+   "request": {
+    "body": null,
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": "{\"code\": 415, \"message\": \"com.sun.jersey.api.MessageException: A message body reader for Java class io.swagger.sample.model.Order, and Java type class io.swagger.sample.model.Order, and MIME media type application/octet-stream was not found.\\nThe registered message body readers compatible with the M...(trimmed)",
+    "status": 415
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "placeOrder.invalid.body.null"
+  },
+  {
+   "actual_status": 500,
+   "cause": "contract mismatch",
+   "elapsed_ms": 1330.7234999956563,
+   "error": "Unknown response http status: 500",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 500"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 500"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /store/order",
+    "expectation_source": "declared HTTP 400 response",
+    "expectation_trusted": true,
+    "field": "body.id",
+    "module": "store",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "optional": true,
+    "variant": "wrong_type"
+   },
+   "operation_id": "placeOrder",
+   "request": {
+    "body": {
+     "id": "not_an_integer"
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "code": 500,
+     "message": "something bad happened",
+     "type": "unknown"
+    },
+    "status": 500
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "placeOrder.invalid.body.id.wrong_type"
+  },
+  {
+   "actual_status": 200,
+   "cause": "API behavior",
+   "elapsed_ms": 590.3260000050068,
+   "error": "expected status 400, got 200",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": true,
+     "reason": null
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /store/order",
+    "expectation_source": "declared HTTP 400 response",
+    "expectation_trusted": true,
+    "field": "body.id",
+    "module": "store",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "optional": true,
+    "variant": "null"
+   },
+   "operation_id": "placeOrder",
+   "request": {
+    "body": {
+     "id": null
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "complete": false,
+     "id": 8739296347731040179,
+     "petId": 0,
+     "quantity": 0
+    },
+    "status": 200
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "placeOrder.invalid.body.id.null"
+  },
+  {
+   "actual_status": 500,
+   "cause": "contract mismatch",
+   "elapsed_ms": 290.62009998597205,
+   "error": "Unknown response http status: 500",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 500"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 500"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /store/order",
+    "expectation_source": "declared HTTP 400 response",
+    "expectation_trusted": true,
+    "field": "body.petId",
+    "module": "store",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "optional": true,
+    "variant": "wrong_type"
+   },
+   "operation_id": "placeOrder",
+   "request": {
+    "body": {
+     "petId": "not_an_integer"
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "code": 500,
+     "message": "something bad happened",
+     "type": "unknown"
+    },
+    "status": 500
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "placeOrder.invalid.body.petId.wrong_type"
+  },
+  {
+   "actual_status": 200,
+   "cause": "API behavior",
+   "elapsed_ms": 280.4079999914393,
+   "error": "expected status 400, got 200",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": true,
+     "reason": null
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /store/order",
+    "expectation_source": "declared HTTP 400 response",
+    "expectation_trusted": true,
+    "field": "body.petId",
+    "module": "store",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "optional": true,
+    "variant": "null"
+   },
+   "operation_id": "placeOrder",
+   "request": {
+    "body": {
+     "petId": null
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "complete": false,
+     "id": 8739296347731040179,
+     "petId": 0,
+     "quantity": 0
+    },
+    "status": 200
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "placeOrder.invalid.body.petId.null"
+  },
+  {
+   "actual_status": 500,
+   "cause": "contract mismatch",
+   "elapsed_ms": 282.09479997167364,
+   "error": "Unknown response http status: 500",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 500"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 500"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /store/order",
+    "expectation_source": "declared HTTP 400 response",
+    "expectation_trusted": true,
+    "field": "body.quantity",
+    "module": "store",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "optional": true,
+    "variant": "wrong_type"
+   },
+   "operation_id": "placeOrder",
+   "request": {
+    "body": {
+     "quantity": "not_an_integer"
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "code": 500,
+     "message": "something bad happened",
+     "type": "unknown"
+    },
+    "status": 500
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "placeOrder.invalid.body.quantity.wrong_type"
+  },
+  {
+   "actual_status": 200,
+   "cause": "API behavior",
+   "elapsed_ms": 348.2607000041753,
+   "error": "expected status 400, got 200",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": true,
+     "reason": null
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /store/order",
+    "expectation_source": "declared HTTP 400 response",
+    "expectation_trusted": true,
+    "field": "body.quantity",
+    "module": "store",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "optional": true,
+    "variant": "null"
+   },
+   "operation_id": "placeOrder",
+   "request": {
+    "body": {
+     "quantity": null
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "complete": false,
+     "id": 8739296347731040179,
+     "petId": 0,
+     "quantity": 0
+    },
+    "status": 200
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "placeOrder.invalid.body.quantity.null"
+  },
+  {
+   "actual_status": 200,
+   "cause": "contract mismatch",
+   "elapsed_ms": 286.6342000197619,
+   "error": "body.shipDate: '1970-01-01T00:00:12.345+0000' is not a 'date-time'",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "body.shipDate: '1970-01-01T00:00:12.345+0000' is not a 'date-time'"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /store/order",
+    "expectation_source": "declared HTTP 400 response",
+    "expectation_trusted": true,
+    "field": "body.shipDate",
+    "module": "store",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "optional": true,
+    "variant": "wrong_type"
+   },
+   "operation_id": "placeOrder",
+   "request": {
+    "body": {
+     "shipDate": 12345
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "complete": false,
+     "id": 8739296347731040179,
+     "petId": 0,
+     "quantity": 0,
+     "shipDate": "1970-01-01T00:00:12.345+0000"
+    },
+    "status": 200
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "placeOrder.invalid.body.shipDate.wrong_type"
+  },
+  {
+   "actual_status": 200,
+   "cause": "API behavior",
+   "elapsed_ms": 531.3932000426576,
+   "error": "expected status 400, got 200",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": true,
+     "reason": null
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /store/order",
+    "expectation_source": "declared HTTP 400 response",
+    "expectation_trusted": true,
+    "field": "body.shipDate",
+    "module": "store",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "optional": true,
+    "variant": "null"
+   },
+   "operation_id": "placeOrder",
+   "request": {
+    "body": {
+     "shipDate": null
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "complete": false,
+     "id": 8739296347731040179,
+     "petId": 0,
+     "quantity": 0
+    },
+    "status": 200
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "placeOrder.invalid.body.shipDate.null"
+  },
+  {
+   "actual_status": 200,
+   "cause": "contract mismatch",
+   "elapsed_ms": 523.6272999900393,
+   "error": "body.status: '12345' is not one of ['placed', 'approved', 'delivered']",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "body.status: '12345' is not one of ['placed', 'approved', 'delivered']"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /store/order",
+    "expectation_source": "declared HTTP 400 response",
+    "expectation_trusted": true,
+    "field": "body.status",
+    "module": "store",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "optional": true,
+    "variant": "wrong_type"
+   },
+   "operation_id": "placeOrder",
+   "request": {
+    "body": {
+     "status": 12345
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "complete": false,
+     "id": 8739296347731040179,
+     "petId": 0,
+     "quantity": 0,
+     "status": "12345"
+    },
+    "status": 200
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "placeOrder.invalid.body.status.wrong_type"
+  },
+  {
+   "actual_status": 200,
+   "cause": "contract mismatch",
+   "elapsed_ms": 282.40999998524785,
+   "error": "body.status: '__not_a_valid_enum_value__' is not one of ['placed', 'approved', 'delivered']",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "body.status: '__not_a_valid_enum_value__' is not one of ['placed', 'approved', 'delivered']"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /store/order",
+    "expectation_source": "declared HTTP 400 response",
+    "expectation_trusted": true,
+    "field": "body.status",
+    "module": "store",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "optional": true,
+    "variant": "invalid_enum"
+   },
+   "operation_id": "placeOrder",
+   "request": {
+    "body": {
+     "status": "__not_a_valid_enum_value__"
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "complete": false,
+     "id": 8739296347731040179,
+     "petId": 0,
+     "quantity": 0,
+     "status": "__not_a_valid_enum_value__"
+    },
+    "status": 200
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "placeOrder.invalid.body.status.invalid_enum"
+  },
+  {
+   "actual_status": 200,
+   "cause": "API behavior",
+   "elapsed_ms": 282.2914000134915,
+   "error": "expected status 400, got 200",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": true,
+     "reason": null
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /store/order",
+    "expectation_source": "declared HTTP 400 response",
+    "expectation_trusted": true,
+    "field": "body.status",
+    "module": "store",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "optional": true,
+    "variant": "null"
+   },
+   "operation_id": "placeOrder",
+   "request": {
+    "body": {
+     "status": null
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "complete": false,
+     "id": 8739296347731040179,
+     "petId": 0,
+     "quantity": 0
+    },
+    "status": 200
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "placeOrder.invalid.body.status.null"
+  },
+  {
+   "actual_status": 500,
+   "cause": "contract mismatch",
+   "elapsed_ms": 280.86769999936223,
+   "error": "Unknown response http status: 500",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 500"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 500"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /store/order",
+    "expectation_source": "declared HTTP 400 response",
+    "expectation_trusted": true,
+    "field": "body.complete",
+    "module": "store",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "optional": true,
+    "variant": "wrong_type"
+   },
+   "operation_id": "placeOrder",
+   "request": {
+    "body": {
+     "complete": "not_a_boolean"
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "code": 500,
+     "message": "something bad happened",
+     "type": "unknown"
+    },
+    "status": 500
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "placeOrder.invalid.body.complete.wrong_type"
+  },
+  {
+   "actual_status": 200,
+   "cause": "API behavior",
+   "elapsed_ms": 364.632899989374,
+   "error": "expected status 400, got 200",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": true,
+     "reason": null
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "POST /store/order",
+    "expectation_source": "declared HTTP 400 response",
+    "expectation_trusted": true,
+    "field": "body.complete",
+    "module": "store",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "optional": true,
+    "variant": "null"
+   },
+   "operation_id": "placeOrder",
+   "request": {
+    "body": {
+     "complete": null
+    },
+    "headers": {},
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "complete": false,
+     "id": 8739296347731040179,
+     "petId": 0,
+     "quantity": 0
+    },
+    "status": 200
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "placeOrder.invalid.body.complete.null"
+  },
+  {
+   "actual_status": 500,
+   "cause": "contract mismatch",
+   "elapsed_ms": 284.43180001340806,
+   "error": "Unknown response http status: 500",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 500"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected a status between 400 and 499, got 500"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": null,
+   "metadata": {
+    "endpoint": "POST /store/order",
+    "expect": {
+     "status_range": [
+      400,
+      499
+     ]
+    },
+    "module": "store",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "variant": "truncated"
+   },
+   "operation_id": "placeOrder",
+   "request": {
+    "body": "{\"broken\": ",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "code": 500,
+     "message": "something bad happened",
+     "type": "unknown"
+    },
+    "status": 500
+   },
+   "rule": "G12",
+   "status": "Fail",
+   "test_id": "placeOrder.malformed.truncated"
+  },
+  {
+   "actual_status": 500,
+   "cause": "contract mismatch",
+   "elapsed_ms": 611.3482000073418,
+   "error": "Unknown response http status: 500",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "Unknown response http status: 500"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected a status between 400 and 499, got 500"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": null,
+   "metadata": {
+    "endpoint": "POST /store/order",
+    "expect": {
+     "status_range": [
+      400,
+      499
+     ]
+    },
+    "module": "store",
+    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "variant": "not_json"
+   },
+   "operation_id": "placeOrder",
+   "request": {
+    "body": "this is not json",
+    "headers": {
+     "Content-Type": "application/json"
+    },
+    "path": {},
+    "query": {}
+   },
+   "response": {
+    "body": {
+     "code": 500,
+     "message": "something bad happened",
+     "type": "unknown"
+    },
+    "status": 500
+   },
+   "rule": "G12",
+   "status": "Fail",
+   "test_id": "placeOrder.malformed.not_json"
+  },
+  {
+   "actual_status": 200,
+   "cause": "contract mismatch",
+   "elapsed_ms": 545.2185000176542,
+   "error": "body.<root>: {'code': 200, 'type': 'unknown', 'message': 'logged in user session:1791802351926'} is not of type 'string'",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "body.<root>: {'code': 200, 'type': 'unknown', 'message': 'logged in user session:1791802351926'} is not of type 'string'"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": true,
+     "reason": null
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 200,
+   "metadata": {
+    "endpoint": "GET /user/login",
+    "expectation_source": "single declared success response",
+    "input_sources": {
+     "query.password": {
+      "origin": "constant: string default",
+      "source": "constant"
+     },
+     "query.username": {
+      "origin": "constant: string default",
+      "source": "constant"
+     }
+    },
+    "module": "user",
+    "mutation_policy": "read-only operation"
+   },
+   "operation_id": "loginUser",
+   "request": {
+    "body": null,
+    "headers": {},
+    "path": {},
+    "query": {
+     "password": "***REDACTED***",
+     "username": "qa_username"
+    }
+   },
+   "response": {
+    "body": {
+     "code": 200,
+     "message": "logged in user session:1791802351926",
+     "type": "unknown"
+    },
+    "status": 200
+   },
+   "rule": "G1",
+   "status": "Fail",
+   "test_id": "loginUser.happy"
+  },
+  {
+   "actual_status": 200,
+   "cause": "contract mismatch",
+   "elapsed_ms": 280.80700000282377,
+   "error": "body.<root>: {'code': 200, 'type': 'unknown', 'message': 'logged in user session:1791802352239'} is not of type 'string'",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "body.<root>: {'code': 200, 'type': 'unknown', 'message': 'logged in user session:1791802352239'} is not of type 'string'"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "GET /user/login",
+    "expectation_source": "required field plus declared HTTP 400 response",
+    "expectation_trusted": true,
+    "field": "query.username",
+    "module": "user"
+   },
+   "operation_id": "loginUser",
+   "request": {
+    "body": null,
+    "headers": {},
+    "path": {},
+    "query": {
+     "password": "***REDACTED***"
+    }
+   },
+   "response": {
+    "body": {
+     "code": 200,
+     "message": "logged in user session:1791802352239",
+     "type": "unknown"
+    },
+    "status": 200
+   },
+   "rule": "G3",
+   "status": "Fail",
+   "test_id": "loginUser.required.query.username"
+  },
+  {
+   "actual_status": 200,
+   "cause": "contract mismatch",
+   "elapsed_ms": 279.67789996182546,
+   "error": "body.<root>: {'code': 200, 'type': 'unknown', 'message': 'logged in user session:1791802352526'} is not of type 'string'",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "body.<root>: {'code': 200, 'type': 'unknown', 'message': 'logged in user session:1791802352526'} is not of type 'string'"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": false,
+     "reason": "expected status 400, got 200"
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 400,
+   "metadata": {
+    "endpoint": "GET /user/login",
+    "expectation_source": "required field plus declared HTTP 400 response",
+    "expectation_trusted": true,
+    "field": "query.password",
+    "module": "user"
+   },
+   "operation_id": "loginUser",
+   "request": {
+    "body": null,
+    "headers": {},
+    "path": {},
+    "query": {
+     "username": "qa_username"
+    }
+   },
+   "response": {
+    "body": {
+     "code": 200,
+     "message": "logged in user session:1791802352526",
+     "type": "unknown"
+    },
+    "status": 200
+   },
+   "rule": "G3",
+   "status": "Fail",
+   "test_id": "loginUser.required.query.password"
+  },
+  {
+   "actual_status": 200,
+   "cause": "contract mismatch",
+   "elapsed_ms": 279.6987000037916,
+   "error": "body.<root>: {'code': 200, 'type': 'unknown', 'message': 'logged in user session:1791802352813'} is not of type 'string'",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "body.<root>: {'code': 200, 'type': 'unknown', 'message': 'logged in user session:1791802352813'} is not of type 'string'"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": true,
+     "reason": null
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 200,
+   "metadata": {
+    "endpoint": "GET /user/login",
+    "expectation_source": "declared HTTP 200 response",
+    "expectation_trusted": true,
+    "field": "query.username",
+    "module": "user",
+    "variant": "empty"
+   },
+   "operation_id": "loginUser",
+   "request": {
+    "body": null,
+    "headers": {},
+    "path": {},
+    "query": {
+     "password": "***REDACTED***",
+     "username": ""
+    }
+   },
+   "response": {
+    "body": {
+     "code": 200,
+     "message": "logged in user session:1791802352813",
+     "type": "unknown"
+    },
+    "status": 200
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "loginUser.invalid.query.username.empty"
+  },
+  {
+   "actual_status": 200,
+   "cause": "contract mismatch",
+   "elapsed_ms": 561.5484999725595,
+   "error": "body.<root>: {'code': 200, 'type': 'unknown', 'message': 'logged in user session:1791802353101'} is not of type 'string'",
+   "evidence": {
+    "cleanup": {
+     "errors": [],
+     "passed": true
+    },
+    "contract": {
+     "passed": false,
+     "reason": "body.<root>: {'code': 200, 'type': 'unknown', 'message': 'logged in user session:1791802353101'} is not of type 'string'"
+    },
+    "error_envelope": {
+     "passed": true,
+     "reason": null
+    },
+    "expectation": {
+     "passed": true,
+     "reason": null
+    },
+    "latency": {
+     "passed": true,
+     "reason": null
+    },
+    "request_sent": true,
+    "request_validity": {
+     "errors": [],
+     "passed": true
+    },
+    "response_received": true,
+    "transport": {
+     "error": null,
+     "passed": true
+    }
+   },
+   "expected_status": 200,
+   "metadata": {
+    "endpoint": "GET /user/login",
+    "expectation_source": "declared HTTP 200 response",
+    "expectation_trusted": true,
+    "field": "query.password",
+    "module": "user",
+    "variant": "empty"
+   },
+   "operation_id": "loginUser",
+   "request": {
+    "body": null,
+    "headers": {},
+    "path": {},
+    "query": {
+     "password": "***REDACTED***",
+     "username": "qa_username"
+    }
+   },
+   "response": {
+    "body": {
+     "code": 200,
+     "message": "logged in user session:1791802353101",
+     "type": "unknown"
+    },
+    "status": 200
+   },
+   "rule": "G6",
+   "status": "Fail",
+   "test_id": "loginUser.invalid.query.password.empty"
+  }
+ ]
+}

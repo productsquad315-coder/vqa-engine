@@ -1,0 +1,203 @@
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Ambiguous Fixtures Demo API", "version": "1.0.0" },
+  "servers": [{ "url": "https://api.example.test" }],
+  "security": [{ "oauth2": ["read", "write"] }],
+  "paths": {
+    "/widgets": {
+      "post": {
+        "operationId": "createWidget",
+        "tags": ["widgets"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/WidgetCreate" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "created",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Widget" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/widgets/": {
+      "post": {
+        "operationId": "importWidget",
+        "tags": ["widgets"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/WidgetImport" }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "imported",
+            "content": {
+              "application/json": {
+                "schema": { "$ref": "#/components/schemas/Widget" }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/widgets/{widgetId}": {
+      "parameters": [
+        { "name": "widgetId", "in": "path", "required": true, "schema": { "type": "integer" } }
+      ],
+      "get": {
+        "operationId": "getWidget",
+        "tags": ["widgets"],
+        "responses": {
+          "200": {
+            "description": "ok",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Widget" } }
+            }
+          },
+          "404": {
+            "description": "not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" } }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteWidget",
+        "tags": ["widgets"],
+        "responses": {
+          "204": { "description": "deleted" },
+          "404": {
+            "description": "not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" } }
+            }
+          }
+        }
+      }
+    },
+    "/gadgets": {
+      "post": {
+        "operationId": "createGadget",
+        "tags": ["gadgets"],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "$ref": "#/components/schemas/GadgetCreate" } }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "created",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Gadget" } }
+            }
+          }
+        }
+      }
+    },
+    "/gadgets/{gadgetId}": {
+      "parameters": [
+        { "name": "gadgetId", "in": "path", "required": true, "schema": { "type": "integer" } }
+      ],
+      "get": {
+        "operationId": "getGadget",
+        "tags": ["gadgets"],
+        "responses": {
+          "200": {
+            "description": "ok",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/Gadget" } }
+            }
+          },
+          "404": {
+            "description": "not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" } }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteGadget",
+        "tags": ["gadgets"],
+        "responses": {
+          "204": { "description": "deleted" },
+          "404": {
+            "description": "not found",
+            "content": {
+              "application/json": { "schema": { "$ref": "#/components/schemas/ErrorEnvelope" } }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "oauth2": {
+        "type": "oauth2",
+        "flows": {
+          "authorizationCode": {
+            "authorizationUrl": "https://auth.example.test/authorize",
+            "tokenUrl": "https://auth.example.test/token",
+            "scopes": { "read": "read access", "write": "write access" }
+          }
+        }
+      }
+    },
+    "schemas": {
+      "WidgetCreate": {
+        "type": "object",
+        "properties": { "label": { "type": "string" } },
+        "required": ["label"]
+      },
+      "WidgetImport": {
+        "type": "object",
+        "properties": { "source_id": { "type": "string" } },
+        "required": ["source_id"]
+      },
+      "Widget": {
+        "type": "object",
+        "properties": {
+          "widgetId": { "type": "integer" },
+          "label": { "type": "string" }
+        },
+        "required": ["widgetId", "label"]
+      },
+      "GadgetCreate": {
+        "type": "object",
+        "properties": { "serial": { "type": "string" } },
+        "required": ["serial"]
+      },
+      "Gadget": {
+        "type": "object",
+        "properties": {
+          "gadgetId": { "type": "integer" },
+          "serial": { "type": "string" }
+        },
+        "required": ["serial"]
+      },
+      "ErrorEnvelope": {
+        "type": "object",
+        "properties": {
+          "error_code": { "type": "string" },
+          "message": { "type": "string" }
+        },
+        "required": ["error_code", "message"]
+      }
+    }
+  }
+}

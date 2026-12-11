@@ -1,0 +1,71 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Downloads",
+    "version": "1.0.0"
+  },
+  "host": "dl.example.test",
+  "schemes": [
+    "https"
+  ],
+  "paths": {
+    "/reports/{name}": {
+      "get": {
+        "operationId": "downloadReport",
+        "produces": [
+          "application/pdf",
+          "application/octet-stream"
+        ],
+        "parameters": [
+          {
+            "name": "name",
+            "in": "path",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "name": "inline",
+            "in": "query",
+            "type": "boolean"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "file",
+            "schema": {
+              "type": "file"
+            },
+            "headers": {
+              "Content-Disposition": {
+                "type": "string",
+                "description": "attachment name"
+              },
+              "X-Pages": {
+                "type": "integer"
+              }
+            }
+          },
+          "404": {
+            "description": "missing"
+          }
+        }
+      }
+    },
+    "/export": {
+      "get": {
+        "operationId": "exportCsv",
+        "produces": [
+          "text/csv"
+        ],
+        "responses": {
+          "200": {
+            "description": "csv",
+            "schema": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

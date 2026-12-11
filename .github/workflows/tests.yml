@@ -1,0 +1,30 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install vqa-engine with test extras
+        # [draft] is needed only so the qa draft-setup unit tests (which mock
+        # the Anthropic SDK, never call it for real) can import `anthropic`.
+        run: pip install -e ".[test,draft]"
+
+      - name: Run unit tests
+        run: pytest tests/unit -q
+
+      # tests/integration uses only this repo's own fake servers (fake_petstore,
+      # fake_widget_api, a local echo server) -- never the public internet --
+      # so it is safe and fast to run in CI.
+      - name: Run integration tests (local fake servers only; no third-party network)
+        run: pytest tests/integration -q

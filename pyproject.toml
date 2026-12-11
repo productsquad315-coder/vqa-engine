@@ -1,0 +1,75 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vqa-engine"
+version = "0.1.0"
+description = "Deterministic REST/OpenAPI contract-testing engine: generates and runs an API test suite from an OpenAPI spec"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.11"
+keywords = ["qa", "testing", "openapi", "swagger", "contract-testing", "api-testing"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Topic :: Software Development :: Testing",
+    "Topic :: Software Development :: Quality Assurance",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Operating System :: OS Independent",
+]
+dependencies = [
+    "pytest==9.1.1",
+    "pytest-xdist==3.8.0",
+    "openapi-core==0.23.1",
+    # Used only as an HTTP client (Playwright's APIRequestContext, via
+    # execution/transport.py) -- no browser engine is installed or launched.
+    "playwright==1.63.0",
+    "pydantic==2.13.5",
+    "pyyaml==6.0.3",
+    "openpyxl==3.1.5",
+]
+
+[project.optional-dependencies]
+# Only needed to run this repo's own test suite (the in-process fake API
+# server used by tests/integration/). Never required to install/run the
+# engine itself on a QA project.
+test = [
+    "fastapi==0.141.1",
+    "uvicorn[standard]==0.53.0",
+    "httpx==0.28.1",
+    "python-multipart==0.0.32",
+]
+# Only needed for `qa draft-setup` -- the one command that calls a model.
+# Every other command (lint/plan/run/describe/suggest-fixtures) never
+# imports this extra and never touches the network.
+draft = [
+    "anthropic==1.11.0",
+]
+
+[project.urls]
+Homepage = "https://github.com/productsquad315-coder/vqa-engine"
+Repository = "https://github.com/productsquad315-coder/vqa-engine"
+Issues = "https://github.com/productsquad315-coder/vqa-engine/issues"
+
+[project.scripts]
+qa = "vqa.cli:main"
+
+[project.entry-points.pytest11]
+# Registered as an installed pytest plugin (not just passed to pytest.main()
+# in-process) so that `qa run --workers N` works: each pytest-xdist worker
+# is a genuinely separate subprocess that re-discovers plugins on its own --
+# it only sees plugins.main()'s own `plugins=[...]` kwarg in the ORIGINAL
+# process, never in a worker it spawns. Entry-point registration is the
+# only way a worker also picks up the --qa-* options and hooks.
+vqa = "vqa.pytest_plugin.plugin"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
