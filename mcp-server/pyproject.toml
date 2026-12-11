@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vqa-engine-mcp"
+version = "0.1.0"
+description = "MCP server exposing the VQA engine's safe, curated workflow as tools for an AI assistant"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "mcp>=2.0.0",
+]
+# Not a dependency on the `vqa-engine` PyPI package (not published there) --
+# this server shells out to the `qa` executable, so install the engine
+# itself (pip install -e .. from the repo root) into the SAME environment
+# before running this server. See README.md.
+
+[project.scripts]
+vqa-mcp = "server:main"
+
+[tool.setuptools]
+py-modules = ["server"]
