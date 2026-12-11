@@ -39,7 +39,7 @@ dependencies = [
 # server used by tests/integration/). Never required to install/run the
 # engine itself on a QA project.
 test = [
-    "fastapi==0.141.1",
+    "fastapi==0.165.2",
     "uvicorn[standard]==0.53.0",
     "httpx==0.28.1",
     "python-multipart==0.0.32",
