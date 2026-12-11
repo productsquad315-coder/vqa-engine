@@ -1,0 +1,23 @@
+# This file tells the engine WHERE the API spec is, WHERE the API lives for
+# each environment, and a couple of project-wide rules.
+
+spec: ./openapi.json
+
+environments:
+  local:
+    url: http://127.0.0.1:8000
+    headers:
+      X-Widget-API-Key: ${secret:WIDGET_API_KEY}
+
+# Status code the API returns for a bad request (a validation error).
+# Different APIs use 400 or 422 -- ask the developer if unsure.
+validation_error_status: 422
+
+# A group of auto-generated boundary/required-field checks collapses into
+# one summary row in the Excel report once it has more than this many rows
+# AND every one of them passed.
+summary_threshold: 10
+
+# Extra header/body-field names to always blank out (as ***REDACTED***)
+# before anything is written to disk or shown in the report.
+sensitive_fields: [X-Widget-API-Key]

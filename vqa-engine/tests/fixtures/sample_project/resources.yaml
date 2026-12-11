@@ -1,0 +1,14 @@
+resources:
+  widget:
+    created_by: [createWidget]
+    id: $.widget_id
+    cleanup: { operation: deleteWidget, path: { widget_id: "{id}" } }
+
+fixtures:
+  widget: [createWidget]
+  active_widget:
+    - createWidget
+    - { operation: patchWidget, body: { action: activate } }
+
+bind:
+  path.widget_id: widget

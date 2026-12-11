@@ -1,0 +1,10 @@
+environments:
+  local:
+    headers:
+      X-Widget-API-Key: ${secret:WIDGET_API_KEY}
+    url: http://127.0.0.1:8000
+sensitive_fields:
+- X-Widget-API-Key
+spec: ../sample_api/openapi.json
+summary_threshold: 10
+validation_error_status: 422

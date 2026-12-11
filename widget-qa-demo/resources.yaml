@@ -1,0 +1,21 @@
+# resources.yaml tells the engine how to create and clean up its OWN test
+# data, so it never has to touch real/pre-existing records.
+
+resources:
+  widget:
+    created_by: [createWidget]        # calling this operation makes a widget
+    id: $.widget_id                   # where to find the new widget's ID in the response
+    cleanup:
+      operation: deleteWidget         # how to clean it up afterward
+      path: { widget_id: "{id}" }     # "{id}" is filled in with the ID captured above
+
+# Named, ready-made preconditions other tests/cases can ask for by name.
+fixtures:
+  widget: [createWidget]
+  active_widget:
+    - createWidget
+    - { operation: patchWidget, body: { action: activate } }
+
+# Which fixture fills which field, when a test needs one.
+bind:
+  path.widget_id: widget

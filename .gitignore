@@ -1,0 +1,11 @@
+# Root-level safety net. vqa-engine/ and widget-qa-demo/ each carry their
+# own, more specific .gitignore as well.
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+runs/
+plan.json
+results.json

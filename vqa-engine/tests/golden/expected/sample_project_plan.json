@@ -1,0 +1,1524 @@
+{
+  "skips": [
+    {
+      "field": null,
+      "operation_id": "healthCheck",
+      "reason": "no documented example for the 200 response",
+      "rule": "G10"
+    },
+    {
+      "field": "body.label.empty",
+      "operation_id": "createWidget",
+      "reason": "minLength=3 is set -- G2's below_min edge already covers this territory",
+      "rule": "G6"
+    },
+    {
+      "field": "body.asset_type.empty",
+      "operation_id": "createWidget",
+      "reason": "field has an enum, so an empty string isn't a valid member -- the invalid_enum variant covers this",
+      "rule": "G6"
+    },
+    {
+      "field": null,
+      "operation_id": "createWidget",
+      "reason": "no idempotency_conflict_status configured (qa.yaml top-level or per-resource) -- never guessed",
+      "rule": "G8"
+    },
+    {
+      "field": null,
+      "operation_id": "createWidget",
+      "reason": "no documented example for the 201 response",
+      "rule": "G10"
+    },
+    {
+      "field": "query.verbose.null",
+      "operation_id": "getWidget",
+      "reason": "null can't be expressed in a query value",
+      "rule": "G6"
+    },
+    {
+      "field": null,
+      "operation_id": "getWidget",
+      "reason": "no documented example for the 200 response",
+      "rule": "G10"
+    },
+    {
+      "field": "body.action.empty",
+      "operation_id": "patchWidget",
+      "reason": "field has an enum, so an empty string isn't a valid member -- the invalid_enum variant covers this",
+      "rule": "G6"
+    },
+    {
+      "field": null,
+      "operation_id": "patchWidget",
+      "reason": "no idempotency_conflict_status configured (qa.yaml top-level or per-resource) -- never guessed",
+      "rule": "G8"
+    },
+    {
+      "field": null,
+      "operation_id": "patchWidget",
+      "reason": "no documented example for the 200 response",
+      "rule": "G10"
+    },
+    {
+      "field": null,
+      "operation_id": "deleteWidget",
+      "reason": "no idempotency_conflict_status configured (qa.yaml top-level or per-resource) -- never guessed",
+      "rule": "G8"
+    },
+    {
+      "field": null,
+      "operation_id": "deleteWidget",
+      "reason": "no documented example for the 204 response",
+      "rule": "G10"
+    },
+    {
+      "field": null,
+      "operation_id": "getWidgetAudit",
+      "reason": "no documented example for the 200 response",
+      "rule": "G10"
+    }
+  ],
+  "tests": [
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 200,
+      "metadata": {},
+      "operation_id": "healthCheck",
+      "request": {
+        "body": null,
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G1",
+      "test_id": "healthCheck.happy"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 201,
+      "metadata": {},
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "label": "qa_label",
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G1",
+      "test_id": "createWidget.happy"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "edge": "below_min",
+        "field": "body.label"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "label": "qa",
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G2",
+      "test_id": "createWidget.boundary.body.label.below_min"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 201,
+      "metadata": {
+        "edge": "at_min",
+        "field": "body.label"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "label": "qa_",
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G2",
+      "test_id": "createWidget.boundary.body.label.at_min"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 201,
+      "metadata": {
+        "edge": "at_max",
+        "field": "body.label"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "label": "qa_labelqa_labelqa_l",
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G2",
+      "test_id": "createWidget.boundary.body.label.at_max"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "edge": "above_max",
+        "field": "body.label"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "label": "qa_labelqa_labelqa_la",
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G2",
+      "test_id": "createWidget.boundary.body.label.above_max"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "edge": "below_min",
+        "field": "body.quantity"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "label": "qa_label",
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": 0
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G2",
+      "test_id": "createWidget.boundary.body.quantity.below_min"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 201,
+      "metadata": {
+        "edge": "at_min",
+        "field": "body.quantity"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "label": "qa_label",
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G2",
+      "test_id": "createWidget.boundary.body.quantity.at_min"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 201,
+      "metadata": {
+        "edge": "at_max",
+        "field": "body.quantity"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "label": "qa_label",
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": 100
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G2",
+      "test_id": "createWidget.boundary.body.quantity.at_max"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "edge": "above_max",
+        "field": "body.quantity"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "label": "qa_label",
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": 101
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G2",
+      "test_id": "createWidget.boundary.body.quantity.above_max"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.app_id"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "asset_type": "sticker",
+          "label": "qa_label",
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G3",
+      "test_id": "createWidget.required.body.app_id"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.label"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G3",
+      "test_id": "createWidget.required.body.label"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.quantity"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "label": "qa_label",
+          "metadata": {
+            "note": "qa_note"
+          }
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G3",
+      "test_id": "createWidget.required.body.quantity"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.asset_type"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "label": "qa_label",
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G3",
+      "test_id": "createWidget.required.body.asset_type"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.metadata.note"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "label": "qa_label",
+          "metadata": {},
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G3",
+      "test_id": "createWidget.required.body.metadata.note"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.metadata"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "label": "qa_label",
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G3",
+      "test_id": "createWidget.required.body.metadata"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": null,
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G3",
+      "test_id": "createWidget.required.body"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.app_id",
+        "variant": "wrong_type"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": 12345,
+          "asset_type": "sticker",
+          "label": "qa_label",
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G6",
+      "test_id": "createWidget.invalid.body.app_id.wrong_type"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.app_id",
+        "variant": "null"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": null,
+          "asset_type": "sticker",
+          "label": "qa_label",
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G6",
+      "test_id": "createWidget.invalid.body.app_id.null"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 201,
+      "metadata": {
+        "field": "body.app_id",
+        "variant": "empty"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "",
+          "asset_type": "sticker",
+          "label": "qa_label",
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G6",
+      "test_id": "createWidget.invalid.body.app_id.empty"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.label",
+        "variant": "wrong_type"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "label": 12345,
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G6",
+      "test_id": "createWidget.invalid.body.label.wrong_type"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.label",
+        "variant": "null"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "label": null,
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G6",
+      "test_id": "createWidget.invalid.body.label.null"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.quantity",
+        "variant": "wrong_type"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "label": "qa_label",
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": "not_an_integer"
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G6",
+      "test_id": "createWidget.invalid.body.quantity.wrong_type"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.quantity",
+        "variant": "null"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "label": "qa_label",
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": null
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G6",
+      "test_id": "createWidget.invalid.body.quantity.null"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.asset_type",
+        "variant": "wrong_type"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": 12345,
+          "label": "qa_label",
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G6",
+      "test_id": "createWidget.invalid.body.asset_type.wrong_type"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.asset_type",
+        "variant": "invalid_enum"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "__not_a_valid_enum_value__",
+          "label": "qa_label",
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G6",
+      "test_id": "createWidget.invalid.body.asset_type.invalid_enum"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.asset_type",
+        "variant": "null"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": null,
+          "label": "qa_label",
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G6",
+      "test_id": "createWidget.invalid.body.asset_type.null"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.metadata.note",
+        "variant": "wrong_type"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "label": "qa_label",
+          "metadata": {
+            "note": 12345
+          },
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G6",
+      "test_id": "createWidget.invalid.body.metadata.note.wrong_type"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.metadata.note",
+        "variant": "null"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "label": "qa_label",
+          "metadata": {
+            "note": null
+          },
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G6",
+      "test_id": "createWidget.invalid.body.metadata.note.null"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 201,
+      "metadata": {
+        "field": "body.metadata.note",
+        "variant": "empty"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "label": "qa_label",
+          "metadata": {
+            "note": ""
+          },
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G6",
+      "test_id": "createWidget.invalid.body.metadata.note.empty"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.metadata",
+        "variant": "wrong_type"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "label": "qa_label",
+          "metadata": "not_an_object",
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G6",
+      "test_id": "createWidget.invalid.body.metadata.wrong_type"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.metadata",
+        "variant": "null"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "label": "qa_label",
+          "metadata": null,
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G6",
+      "test_id": "createWidget.invalid.body.metadata.null"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body",
+        "variant": "wrong_type"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": "not_an_object",
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G6",
+      "test_id": "createWidget.invalid.body.wrong_type"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body",
+        "variant": "null"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": null,
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G6",
+      "test_id": "createWidget.invalid.body.null"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.tags",
+        "optional": true,
+        "variant": "wrong_type"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "label": "qa_label",
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": 1,
+          "tags": "not_an_array"
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G6",
+      "test_id": "createWidget.invalid.body.tags.wrong_type"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.tags",
+        "optional": true,
+        "variant": "null"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "label": "qa_label",
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": 1,
+          "tags": null
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "G6",
+      "test_id": "createWidget.invalid.body.tags.null"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": null,
+      "metadata": {
+        "expect": {
+          "status_range": [
+            400,
+            499
+          ]
+        },
+        "variant": "truncated"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": "{\"broken\": ",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "path": {},
+        "query": {}
+      },
+      "rule": "G12",
+      "test_id": "createWidget.malformed.truncated"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": null,
+      "metadata": {
+        "expect": {
+          "status_range": [
+            400,
+            499
+          ]
+        },
+        "variant": "not_json"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": "this is not json",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "path": {},
+        "query": {}
+      },
+      "rule": "G12",
+      "test_id": "createWidget.malformed.not_json"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 200,
+      "metadata": {},
+      "operation_id": "getWidget",
+      "request": {
+        "body": null,
+        "headers": {},
+        "path": {
+          "widget_id": "<fixture:widget>"
+        },
+        "query": {}
+      },
+      "rule": "G1",
+      "test_id": "getWidget.happy"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "query.verbose",
+        "optional": true,
+        "variant": "wrong_type"
+      },
+      "operation_id": "getWidget",
+      "request": {
+        "body": null,
+        "headers": {},
+        "path": {
+          "widget_id": "<fixture:widget>"
+        },
+        "query": {
+          "verbose": "not_a_boolean"
+        }
+      },
+      "rule": "G6",
+      "test_id": "getWidget.invalid.query.verbose.wrong_type"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 200,
+      "metadata": {},
+      "operation_id": "patchWidget",
+      "request": {
+        "body": {
+          "action": "activate"
+        },
+        "headers": {},
+        "path": {
+          "widget_id": "<fixture:widget>"
+        },
+        "query": {}
+      },
+      "rule": "G1",
+      "test_id": "patchWidget.happy"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.action"
+      },
+      "operation_id": "patchWidget",
+      "request": {
+        "body": {},
+        "headers": {},
+        "path": {
+          "widget_id": "<fixture:widget>"
+        },
+        "query": {}
+      },
+      "rule": "G3",
+      "test_id": "patchWidget.required.body.action"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body"
+      },
+      "operation_id": "patchWidget",
+      "request": {
+        "body": null,
+        "headers": {},
+        "path": {
+          "widget_id": "<fixture:widget>"
+        },
+        "query": {}
+      },
+      "rule": "G3",
+      "test_id": "patchWidget.required.body"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.action",
+        "variant": "wrong_type"
+      },
+      "operation_id": "patchWidget",
+      "request": {
+        "body": {
+          "action": 12345
+        },
+        "headers": {},
+        "path": {
+          "widget_id": "<fixture:widget>"
+        },
+        "query": {}
+      },
+      "rule": "G6",
+      "test_id": "patchWidget.invalid.body.action.wrong_type"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.action",
+        "variant": "invalid_enum"
+      },
+      "operation_id": "patchWidget",
+      "request": {
+        "body": {
+          "action": "__not_a_valid_enum_value__"
+        },
+        "headers": {},
+        "path": {
+          "widget_id": "<fixture:widget>"
+        },
+        "query": {}
+      },
+      "rule": "G6",
+      "test_id": "patchWidget.invalid.body.action.invalid_enum"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body.action",
+        "variant": "null"
+      },
+      "operation_id": "patchWidget",
+      "request": {
+        "body": {
+          "action": null
+        },
+        "headers": {},
+        "path": {
+          "widget_id": "<fixture:widget>"
+        },
+        "query": {}
+      },
+      "rule": "G6",
+      "test_id": "patchWidget.invalid.body.action.null"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body",
+        "variant": "wrong_type"
+      },
+      "operation_id": "patchWidget",
+      "request": {
+        "body": "not_an_object",
+        "headers": {},
+        "path": {
+          "widget_id": "<fixture:widget>"
+        },
+        "query": {}
+      },
+      "rule": "G6",
+      "test_id": "patchWidget.invalid.body.wrong_type"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 422,
+      "metadata": {
+        "field": "body",
+        "variant": "null"
+      },
+      "operation_id": "patchWidget",
+      "request": {
+        "body": null,
+        "headers": {},
+        "path": {
+          "widget_id": "<fixture:widget>"
+        },
+        "query": {}
+      },
+      "rule": "G6",
+      "test_id": "patchWidget.invalid.body.null"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": null,
+      "metadata": {
+        "expect": {
+          "status_range": [
+            400,
+            499
+          ]
+        },
+        "variant": "truncated"
+      },
+      "operation_id": "patchWidget",
+      "request": {
+        "body": "{\"broken\": ",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "path": {
+          "widget_id": "<fixture:widget>"
+        },
+        "query": {}
+      },
+      "rule": "G12",
+      "test_id": "patchWidget.malformed.truncated"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": null,
+      "metadata": {
+        "expect": {
+          "status_range": [
+            400,
+            499
+          ]
+        },
+        "variant": "not_json"
+      },
+      "operation_id": "patchWidget",
+      "request": {
+        "body": "this is not json",
+        "headers": {
+          "Content-Type": "application/json"
+        },
+        "path": {
+          "widget_id": "<fixture:widget>"
+        },
+        "query": {}
+      },
+      "rule": "G12",
+      "test_id": "patchWidget.malformed.not_json"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 204,
+      "metadata": {},
+      "operation_id": "deleteWidget",
+      "request": {
+        "body": null,
+        "headers": {},
+        "path": {
+          "widget_id": "<fixture:widget>"
+        },
+        "query": {}
+      },
+      "rule": "G1",
+      "test_id": "deleteWidget.happy"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 200,
+      "metadata": {},
+      "operation_id": "getWidgetAudit",
+      "request": {
+        "body": null,
+        "headers": {},
+        "path": {
+          "widget_id": "<fixture:widget>"
+        },
+        "query": {}
+      },
+      "rule": "G1",
+      "test_id": "getWidgetAudit.happy"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 401,
+      "metadata": {
+        "case_name": "missing API key is rejected",
+        "expect": {
+          "body": {},
+          "status": 401
+        },
+        "kind": "single",
+        "remove_headers": [
+          "X-Widget-API-Key"
+        ],
+        "source": "guess -- confirm with dev"
+      },
+      "operation_id": "createWidget",
+      "request": {
+        "body": {
+          "app_id": "app_sample_001",
+          "asset_type": "sticker",
+          "label": "qa_label",
+          "metadata": {
+            "note": "qa_note"
+          },
+          "quantity": 1
+        },
+        "headers": {},
+        "path": {},
+        "query": {}
+      },
+      "rule": "declared_case",
+      "test_id": "case.auth.missing_api_key_is_rejected.createWidget"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 401,
+      "metadata": {
+        "case_name": "missing API key is rejected",
+        "expect": {
+          "body": {},
+          "status": 401
+        },
+        "kind": "single",
+        "remove_headers": [
+          "X-Widget-API-Key"
+        ],
+        "source": "guess -- confirm with dev"
+      },
+      "operation_id": "getWidget",
+      "request": {
+        "body": null,
+        "headers": {},
+        "path": {
+          "widget_id": "<fixture:widget>"
+        },
+        "query": {}
+      },
+      "rule": "declared_case",
+      "test_id": "case.auth.missing_api_key_is_rejected.getWidget"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 401,
+      "metadata": {
+        "case_name": "missing API key is rejected",
+        "expect": {
+          "body": {},
+          "status": 401
+        },
+        "kind": "single",
+        "remove_headers": [
+          "X-Widget-API-Key"
+        ],
+        "source": "guess -- confirm with dev"
+      },
+      "operation_id": "patchWidget",
+      "request": {
+        "body": {
+          "action": "activate"
+        },
+        "headers": {},
+        "path": {
+          "widget_id": "<fixture:widget>"
+        },
+        "query": {}
+      },
+      "rule": "declared_case",
+      "test_id": "case.auth.missing_api_key_is_rejected.patchWidget"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 401,
+      "metadata": {
+        "case_name": "missing API key is rejected",
+        "expect": {
+          "body": {},
+          "status": 401
+        },
+        "kind": "single",
+        "remove_headers": [
+          "X-Widget-API-Key"
+        ],
+        "source": "guess -- confirm with dev"
+      },
+      "operation_id": "deleteWidget",
+      "request": {
+        "body": null,
+        "headers": {},
+        "path": {
+          "widget_id": "<fixture:widget>"
+        },
+        "query": {}
+      },
+      "rule": "declared_case",
+      "test_id": "case.auth.missing_api_key_is_rejected.deleteWidget"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": 401,
+      "metadata": {
+        "case_name": "missing API key is rejected",
+        "expect": {
+          "body": {},
+          "status": 401
+        },
+        "kind": "single",
+        "remove_headers": [
+          "X-Widget-API-Key"
+        ],
+        "source": "guess -- confirm with dev"
+      },
+      "operation_id": "getWidgetAudit",
+      "request": {
+        "body": null,
+        "headers": {},
+        "path": {
+          "widget_id": "<fixture:widget>"
+        },
+        "query": {}
+      },
+      "rule": "declared_case",
+      "test_id": "case.auth.missing_api_key_is_rejected.getWidgetAudit"
+    },
+    {
+      "blocked": false,
+      "blocked_reason": null,
+      "expected_status": null,
+      "metadata": {
+        "case_name": "activate an already active widget",
+        "cleanup": {
+          "body": {},
+          "operation": "deleteWidget",
+          "path": {
+            "widget_id": "${id}"
+          },
+          "query": {}
+        },
+        "kind": "workflow",
+        "source": "spec description (state machine)",
+        "workflow_steps": [
+          {
+            "body": {},
+            "expect": null,
+            "headers": {},
+            "operation": "createWidget",
+            "path": {},
+            "query": {},
+            "remove_headers": [],
+            "save": {
+              "id": "$.widget_id"
+            }
+          },
+          {
+            "body": {
+              "action": "activate"
+            },
+            "expect": null,
+            "headers": {},
+            "operation": "patchWidget",
+            "path": {
+              "widget_id": "${id}"
+            },
+            "query": {},
+            "remove_headers": [],
+            "save": {}
+          },
+          {
+            "body": {
+              "action": "activate"
+            },
+            "expect": {
+              "body": {
+                "error_code": "CONFLICT_WIDGET_ALREADY_ACTIVE"
+              },
+              "status": 409
+            },
+            "headers": {},
+            "operation": "patchWidget",
+            "path": {
+              "widget_id": "${id}"
+            },
+            "query": {},
+            "remove_headers": [],
+            "save": {}
+          }
+        ]
+      },
+      "operation_id": "createWidget",
+      "request": {},
+      "rule": "declared_case",
+      "test_id": "case.auth.activate_an_already_active_widget"
+    }
+  ]
+}

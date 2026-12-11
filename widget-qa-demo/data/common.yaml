@@ -1,0 +1,4 @@
+# Known-good values the engine should use instead of guessing, keyed by
+# operationId then by field path.
+createWidget:
+  body.app_id: app_demo_001

@@ -1,0 +1,3 @@
+# QA-authored data: known-good values per operation, keyed by dotted field path.
+createWidget:
+  body.app_id: app_sample_001
