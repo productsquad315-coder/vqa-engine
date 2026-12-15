@@ -42,7 +42,7 @@ test = [
     "fastapi==0.141.1",
     "uvicorn[standard]==0.53.0",
     "httpx==0.28.1",
-    "python-multipart==0.0.32",
+    "python-multipart==0.0.34",
 ]
 # Only needed for `qa draft-setup` -- the one command that calls a model.
 # Every other command (lint/plan/run/describe/suggest-fixtures) never
