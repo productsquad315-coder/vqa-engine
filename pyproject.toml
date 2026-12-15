@@ -41,7 +41,7 @@ dependencies = [
 test = [
     "fastapi==0.141.1",
     "uvicorn[standard]==0.53.0",
-    "httpx==0.28.1",
+    "httpx==0.29.0",
     "python-multipart==0.0.32",
 ]
 # Only needed for `qa draft-setup` -- the one command that calls a model.
