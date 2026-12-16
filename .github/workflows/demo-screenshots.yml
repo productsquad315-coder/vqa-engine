@@ -1,0 +1,39 @@
+name: Capture Govi demo screenshots
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install engine and browser
+        run: |
+          python -m pip install -e ".[test]"
+          python -m playwright install --with-deps chromium
+      - name: Run demo and capture output
+        run: |
+          NO_COLOR=1 qa demo > demo-output.txt 2>&1
+          cat demo-output.txt
+          python - <<'PY'
+          import html, re
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          raw = Path("demo-output.txt").read_text()
+          raw = re.sub(chr(27) + r"\[[0-9;]*[A-Za-z]", "", raw)
+          assert raw.strip(), "No demo output"
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page(viewport={"width": 1400, "height": 1000}, device_scale_factor=1)
+              for i, part in enumerate([raw] + [chr(10).join(raw.splitlines()[j:j+40]) for j in range(0, min(len(raw.splitlines()),120), 40)], 1):
+                  page.set_content("<html><body style='background:#111827;color:#e5e7eb;margin:40px;font:18px monospace'><h2 style='color:#67e8f9'>Govi Testing Engine · qa demo</h2><pre style='white-space:pre-wrap'>" + html.escape(part) + "</pre></body></html>")
+                  page.screenshot(path=f"govi-demo-{i}.png", full_page=True)
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: govi-demo-screenshots
+          path: govi-demo-*.png
