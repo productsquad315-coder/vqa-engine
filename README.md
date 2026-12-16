@@ -121,10 +121,14 @@ Install it via Claude Code's `.claude/skills/` discovery, or package it as a sta
 ## MCP server
 
 [`mcp-server/`](mcp-server/) exposes a curated, safety-gated subset of the
-CLI as MCP tools for an assistant to call directly — read-only by default,
-with the one tool that can mutate a real target gated behind an exact
-confirmation phrase on top of the engine's own `--approve-writes` and
-safety gates. See [`mcp-server/README.md`](mcp-server/README.md).
+CLI as 11 MCP tools for an assistant to call directly — read-only by
+default, with typed (structured-output) responses, and the one tool that
+can mutate a real target gated by **MCP elicitation** (the server prompts
+the connected human through the client's own UI, not an argument the model
+could supply itself) on top of the engine's own `--approve-writes` and
+safety gates. See [`mcp-server/README.md`](mcp-server/README.md); a draft
+[`server.json`](server.json) for the official MCP Registry is at the repo
+root, not yet published.
 
 ## Contributing
 

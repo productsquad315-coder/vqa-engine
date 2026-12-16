@@ -1,0 +1,23 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.productsquad315-coder/vqa-engine-mcp",
+  "description": "Deterministic REST/OpenAPI contract-testing engine, exposed as MCP tools: read-only by default, with the one tool that can mutate a live target gated by elicited human approval rather than a model-supplied argument.",
+  "status": "active",
+  "repository": {
+    "url": "https://github.com/productsquad315-coder/vqa-engine",
+    "source": "github"
+  },
+  "version": "0.2.0",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "vqa-engine-mcp",
+      "version": "0.2.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "runtimeHint": "python",
+      "environmentVariables": []
+    }
+  ]
+}
