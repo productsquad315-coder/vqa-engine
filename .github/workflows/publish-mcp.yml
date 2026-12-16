@@ -1,0 +1,45 @@
+name: Publish MCP server to PyPI
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check release metadata
+        run: |
+          python - <<'PY'
+          import tomllib
+          with open('mcp-server/pyproject.toml', 'rb') as f:
+              project = tomllib.load(f)['project']
+          assert project['name'] == 'vqa-engine-mcp'
+          assert project['version'] == '0.2.0'
+          PY
+      - name: Build distributions
+        run: |
+          python -m pip install build twine
+          python -m build mcp-server --outdir dist
+          python -m twine check dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mcp-distributions
+          path: dist/
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: mcp-distributions
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1
