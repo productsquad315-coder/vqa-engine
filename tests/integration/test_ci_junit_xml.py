@@ -1,6 +1,6 @@
 """`qa run --junit-xml`: CI integration via pytest's own --junitxml, not a
-format VQA invents -- so GitHub Actions/GitLab/Jenkins test-result widgets
-work without VQA building anything dashboard-shaped itself. The engine's
+format Govi Testing Engine invents -- so GitHub Actions/GitLab/Jenkins test-result widgets
+work without Govi Testing Engine building anything dashboard-shaped itself. The engine's
 own exit code (0 only if every test Passed) is already enough to fail a
 build; --junit-xml is for systems that want to *show* individual results.
 """

@@ -164,7 +164,7 @@ def test_generated_array_item_values_do_not_contain_the_internal_path_marker(tmp
 
 # -- QA data beneath a container-level example/default (regression) ---------
 #
-# Found hardening VQA against restful-booker: its `Booking` request schema
+# Found hardening Govi Testing Engine against restful-booker: its `Booking` request schema
 # has an object-level `example` (normal for a hand-authored spec supporting
 # G10 doc-example replay) with no documented example on the object's own
 # children. Before this fix, resolve() returned a schema's own object-level
@@ -235,7 +235,7 @@ def test_object_level_example_still_wins_wholesale_with_no_qa_data_beneath(tmp_p
 
 # -- an OPTIONAL container with QA data only on a descendant (regression) ---
 #
-# Found hardening VQA against the OpenAPI 3.2 "Train Travel API" spec: its
+# Found hardening Govi Testing Engine against the OpenAPI 3.2 "Train Travel API" spec: its
 # BookingPayment.source field is an OPTIONAL `oneOf` of two polymorphic
 # payment-source objects (card / bank account) -- common for a real spec,
 # where "please include this optional field and let the engine fill in the

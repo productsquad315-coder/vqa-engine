@@ -39,10 +39,10 @@ class FixtureProposal:
     # Part 1: `id_field` is CLIENT-settable in the create's own request body
     # (see `_client_settable_body_fields`) -- the response could just as
     # easily be echoing something that already existed as confirming what
-    # this create just made. Rather than reject the link, VQA itself
+    # this create just made. Rather than reject the link, Govi Testing Engine itself
     # generates a fresh, obviously-test value for this exact request-body
     # field and binds read/cleanup to that exact value: there is no more
-    # ambiguity about "did this read what we just created" because VQA chose
+    # ambiguity about "did this read what we just created" because Govi Testing Engine chose
     # the id. None for a proposal whose id was genuinely server-confirmed.
     generated_id_field: str | None = None
     generated_id_kind: str | None = None  # "integer" | "uuid" -- see execution/fixtures.generate_test_id_value
@@ -100,8 +100,8 @@ class FixtureProposal:
             )
         if self.generated_id_field is not None:
             found.append(
-                f"VQA-GENERATED ID: {self.generated_id_field!r} is client-settable in {self.create_operation}'s "
-                "request body, so VQA generates and injects a fresh, obviously-test value for it on every create "
+                f"GOVI-GENERATED ID: {self.generated_id_field!r} is client-settable in {self.create_operation}'s "
+                "request body, so Govi Testing Engine generates and injects a fresh, obviously-test value for it on every create "
                 "and binds read/cleanup to that exact value. Confirm this is safe for the target environment "
                 "(and that the generated value cannot collide with real data) before activating."
             )
@@ -385,7 +385,7 @@ def _build_proposal(
     generated_id_field: str | None = None, generated_id_kind: str | None = None,
     low_confidence_reason: str | None = None,
 ) -> FixtureProposal:
-    """Shared tail for every tier (server-confirmed, VQA-generated id, or a
+    """Shared tail for every tier (server-confirmed, GOVI-generated id, or a
     flagged low-confidence guess): cleanup/update/reuse inference never
     depends on how the id field itself was decided."""
     cleanup = _cleanup_operation(contract, read, parameter)
@@ -448,7 +448,7 @@ def _suggest_fixtures_report(contract: ContractModel) -> FixtureSuggestionReport
         create = matching[0]
         # The resource name only depends on the collection path, never on
         # whether an id field is confirmed -- check it first so every branch
-        # below (confirmed, VQA-generated, or low-confidence guess) can use
+        # below (confirmed, GOVI-generated, or low-confidence guess) can use
         # it, and so a name that genuinely can't be derived stays a plain
         # rejection (there is no YAML key to draft an entry under).
         name = _resource_name(collection)
@@ -480,7 +480,7 @@ def _suggest_fixtures_report(contract: ContractModel) -> FixtureSuggestionReport
         # Part 1: no single server-confirmed response field, but the create's
         # OWN request body schema (read generically, like every other check
         # here -- no operation/field names are hardcoded for any one API)
-        # accepts an id-shaped field from the client. VQA will generate and
+        # accepts an id-shaped field from the client. Govi Testing Engine will generate and
         # control that exact value itself, so the create -> read link is no
         # longer ambiguous.
         generated_candidates = _client_settable_body_fields(create, parameter, collection)
@@ -586,7 +586,7 @@ def fixture_document(proposals: tuple[FixtureProposal, ...]) -> dict:
             },
         }
         if proposal.generated_id_field is not None:
-            # Part 1: VQA itself generates and injects this request-body
+            # Part 1: Govi Testing Engine itself generates and injects this request-body
             # field's value on every create -- see execution/fixtures.py's
             # FixtureBuilder, which reads this exact `generated_id` block.
             resource["generated_id"] = {
@@ -621,7 +621,7 @@ def render_fixture_draft(proposals: tuple[FixtureProposal, ...]) -> str:
     """Emit a human-review file which is never loaded or activated automatically."""
     document = fixture_document(proposals)
     header = (
-        "# VQA offline fixture proposal. This file is never loaded automatically.\n"
+        "# Govi Testing Engine offline fixture proposal. This file is never loaded automatically.\n"
         "# Every link is backed by POST collection -> required response ID -> GET item path ID.\n"
         "# Cleanup is suggested only for one matching DELETE item route; lifecycle is suggested\n"
         "# only when that cleanup exists and GET explicitly declares one 404/410 response.\n"
@@ -631,7 +631,7 @@ def render_fixture_draft(proposals: tuple[FixtureProposal, ...]) -> str:
     )
     for proposal in proposals:
         tier_label = {
-            "vqa_generated_id": " [VQA-GENERATED ID]",
+            "vqa_generated_id": " [GOVI-GENERATED ID]",
             "unreviewed_low_confidence": " [UNREVIEWED -- LOW CONFIDENCE]",
             "standard": "",
         }[proposal.tier]

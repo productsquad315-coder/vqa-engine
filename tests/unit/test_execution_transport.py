@@ -490,7 +490,7 @@ def test_a_stalled_response_body_is_a_transport_error_not_a_hang(behaviours):
 
 
 def test_the_request_timeout_can_be_set_from_the_environment(behaviours, monkeypatch):
-    monkeypatch.setenv("VQA_REQUEST_TIMEOUT_MS", "400")
+    monkeypatch.setenv("GOVI_REQUEST_TIMEOUT_MS", "400")
     with Transport(behaviours) as t:
         with pytest.raises(TransportError, match="Timeout 400ms"):
             t.send("GET", "/hang")

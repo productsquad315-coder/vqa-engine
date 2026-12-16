@@ -46,11 +46,11 @@ def test_the_first_screen_leads_with_the_fast_ways_in_and_keeps_the_full_workflo
 def test_the_bare_command_inside_a_project_says_what_to_do_next(tmp_path, monkeypatch, capsys):
     monkeypatch.chdir(tmp_path)
     assert main([]) == 0
-    assert "This folder is a VQA project" not in capsys.readouterr().out
+    assert "This folder is a Govi Testing Engine project" not in capsys.readouterr().out
 
     (tmp_path / "qa.yaml").write_text("environments: {}\n", encoding="utf-8")
     assert main([]) == 0
-    assert "This folder is a VQA project" in capsys.readouterr().out
+    assert "This folder is a Govi Testing Engine project" in capsys.readouterr().out
 
 
 # -- turning a contract into a project ---------------------------------------------

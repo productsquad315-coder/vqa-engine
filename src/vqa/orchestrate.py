@@ -279,7 +279,7 @@ def qa_run_full(
             raise NoResultsError("No checks matched the -k filter, so nothing was run. Check the expression against `qa plan` test IDs.")
         raise NoResultsError(f"The run ended (pytest exit code {exit_code}) before any results were written, so no run bundle was created.")
 
-    # Specialist engines run after the deterministic VQA suite and publish
+    # Specialist engines run after the deterministic Govi Testing Engine suite and publish
     # standard JUnit. Their normalized results join the same evidence stream
     # before reporting, so one workbook and one exit code cover the product.
     if project.qa_config.integrations:

@@ -1,4 +1,4 @@
-"""A small, explicit release decision derived from completed VQA evidence.
+"""A small, explicit release decision derived from completed Govi Testing Engine evidence.
 
 Raw test rows remain the source of truth.  This module gives each pilot user
 the same short answer without pretending a passing subset is a production
@@ -24,7 +24,7 @@ class ReleaseDecision:
     counts: dict[str, int]
     reasons: tuple[str, ...]
     next_actions: tuple[str, ...]
-    scope: str = "reviewed VQA plan"
+    scope: str = "reviewed Govi Testing Engine plan"
 
     def to_dict(self) -> dict[str, Any]:
         value = asdict(self)
@@ -38,7 +38,7 @@ def decide_release(
 ) -> ReleaseDecision:
     """Make a conservative decision from completed result rows.
 
-    ``ready`` means only that all checks in the reviewed VQA plan passed.  It
+    ``ready`` means only that all checks in the reviewed Govi Testing Engine plan passed.  It
     is deliberately not a general production-certification claim.
     """
     counts: dict[str, int] = {}
@@ -63,7 +63,7 @@ def decide_release(
     if not integrity_passed:
         return ReleaseDecision(
             "defects_found", "RELEASE BLOCKED", "Resource cleanup or ownership verification failed.", counts,
-            ("VQA could not prove all test-created resources were cleaned up.",),
+            ("Govi Testing Engine could not prove all test-created resources were cleaned up.",),
             ("Review resource-integrity.json and cleanup-required.json before another mutating run.",),
         )
     if failures:
@@ -86,7 +86,7 @@ def decide_release(
         )
     return ReleaseDecision(
         "ready", "READY WITHIN REVIEWED SCOPE",
-        "Every check in the reviewed VQA plan passed. This is not a general production certification.", counts,
+        "Every check in the reviewed Govi Testing Engine plan passed. This is not a general production certification.", counts,
         (), ("Retain this verified bundle and compare it with the next release run.",),
     )
 
@@ -97,7 +97,7 @@ def write_release_decision(decision: ReleaseDecision, run_dir: Path) -> tuple[Pa
     json_path = run_dir / "release-decision.json"
     markdown_path = run_dir / "release-decision.md"
     write_json_atomic(json_path, decision.to_dict())
-    lines = [f"# VQA release decision: {decision.headline}", "", decision.summary, "", "## Why", ""]
+    lines = [f"# Govi Testing Engine release decision: {decision.headline}", "", decision.summary, "", "## Why", ""]
     if decision.reasons:
         lines.extend(f"- {reason}" for reason in decision.reasons)
     else:

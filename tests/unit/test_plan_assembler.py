@@ -145,7 +145,7 @@ def test_a_rules_specific_mutation_policy_survives_the_final_gate():
 
     happy = next(test for test in plan.tests if test.test_id == "createWidget.happy")
 
-    assert happy.metadata["mutation_policy"] == "creates VQA-owned resource 'widget'; cleanup uses deleteWidget"
+    assert happy.metadata["mutation_policy"] == "creates GOVI-owned resource 'widget'; cleanup uses deleteWidget"
 
 
 def test_async_job_start_on_a_mutating_method_is_not_blocked_by_the_write_gate():
@@ -155,7 +155,7 @@ def test_async_job_start_on_a_mutating_method_is_not_blocked_by_the_write_gate()
     method (PATCH/POST/PUT/DELETE) -- the normal case for a real "start an
     async job" endpoint -- fell through every other allowance (it is not a
     create/cleanup operation, carries no fixture placeholder in its request)
-    straight to the final "no reviewed VQA ownership and cleanup policy"
+    straight to the final "no reviewed Govi Testing Engine ownership and cleanup policy"
     block, making G16 unconditionally dead for any project where the start
     operation mutates. patchWidget (PATCH /widgets/{widget_id}) is neither
     createWidget nor deleteWidget, isolating this allowance from every other

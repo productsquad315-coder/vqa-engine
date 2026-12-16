@@ -3,7 +3,7 @@
 The output of this module is a review artifact, same spirit as
 ``plan/fixture_proposals.py``. It is never merged into the active project
 configuration (``qa.yaml``) and none of the inferred operations are called.
-VQA's own "no randomness anywhere" rule means this module never guesses a
+Govi Testing Engine's own "no randomness anywhere" rule means this module never guesses a
 terminal status value -- ``success_statuses``/``failure_statuses`` are always
 left as an explicit placeholder for a human to fill in.
 """
@@ -181,10 +181,10 @@ def render_async_jobs_draft(proposals: tuple[AsyncJobProposal, ...]) -> str:
     """Emit a human-review file which is never loaded or activated automatically."""
     document = async_jobs_document(proposals)
     header = (
-        "# VQA offline async-job proposal. This file is never loaded automatically.\n"
+        "# Govi Testing Engine offline async-job proposal. This file is never loaded automatically.\n"
         "# Every link is a guess from the contract's shape alone: a POST/PUT declaring\n"
         "# 201/202 paired with a related GET whose path takes an id/job/name-shaped parameter.\n"
-        "# `success_statuses`/`failure_statuses` are NEVER guessed (VQA's own \"no randomness\"\n"
+        "# `success_statuses`/`failure_statuses` are NEVER guessed (Govi Testing Engine's own \"no randomness\"\n"
         "# rule) -- replace the TODO placeholder with the real terminal status value(s) this\n"
         "# API actually returns before copying an entry into qa.yaml's `async_jobs:` list.\n"
         "# REVIEW REQUIRED: verify job_id_path/status_path against a real response, and that\n"

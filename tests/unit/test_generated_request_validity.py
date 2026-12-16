@@ -41,7 +41,7 @@ def test_generated_write_without_reviewed_cleanup_is_blocked():
     baseline = Baseline(operation_id="createItem", query={"count": 1}, body={"name": "item"}, has_body=True)
     test = generate(_operation(), baseline, ResourcesConfig()).tests[0]
     assert test.blocked
-    assert "no reviewed VQA resource ownership" in test.blocked_reason
+    assert "no reviewed Govi Testing Engine resource ownership" in test.blocked_reason
 
 
 def test_fixture_placeholder_waits_for_runtime_validation():

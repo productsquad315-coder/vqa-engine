@@ -1,9 +1,9 @@
-"""Tamper-evident manifests for the portable artifacts from one VQA run.
+"""Tamper-evident manifests for the portable artifacts from one Govi Testing Engine run.
 
 The local runner remains intentionally simple: a run is a directory that can
 be copied to CI storage or an external results platform.  A manifest records
-the digest and size of the evidence files VQA produced, so a recipient can
-verify the bundle without trusting its transport or inventing a VQA-specific
+the digest and size of the evidence files Govi Testing Engine produced, so a recipient can
+verify the bundle without trusting its transport or inventing a GOVI-specific
 database.
 """
 

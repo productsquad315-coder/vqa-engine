@@ -220,7 +220,7 @@ def test_a_full_disk_and_a_busy_project_are_reported_as_plain_sentences(monkeypa
 
     for error, expected in (
         (AtomicWriteError("Could not write plan.json: the disk is full."), "disk is full"),
-        (LockTimeoutError("Another VQA command (pid 4242) is using this project; try again shortly."), "pid 4242"),
+        (LockTimeoutError("Another Govi Testing Engine command (pid 4242) is using this project; try again shortly."), "pid 4242"),
     ):
         parser = cli.build_parser()
         monkeypatch.setattr(cli, "build_parser", lambda parser=parser, error=error: _failing(parser, error))

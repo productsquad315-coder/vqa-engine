@@ -827,7 +827,7 @@ def _local_project(project_dir):
 
 
 def test_command_arguments_with_literal_braces_are_passed_through_not_crashed_on(tmp_path):
-    """A JSON argument or a stray `{0}` is not a VQA placeholder; str.format
+    """A JSON argument or a stray `{0}` is not a Govi Testing Engine placeholder; str.format
     used to raise IndexError/ValueError for those and abort the whole run."""
     project_dir = tmp_path / "project"
     project_dir.mkdir()

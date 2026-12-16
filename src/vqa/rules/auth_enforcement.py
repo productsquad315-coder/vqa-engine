@@ -4,7 +4,7 @@ checked, or does the operation quietly accept a request with no credentials
 
 Inspired by Schemathesis's `ignored_auth` check (MIT-licensed; see
 docs/SCHEMATHESIS_INTEGRATION.md for the full comparison) -- re-implemented
-from scratch in VQA's own deterministic, spec-driven style, not ported code.
+from scratch in Govi Testing Engine's own deterministic, spec-driven style, not ported code.
 
 Two single-fault variants per operation whose `Operation.auth_headers` is
 non-empty (resolved at spec-load time by contract/loader.py -- already

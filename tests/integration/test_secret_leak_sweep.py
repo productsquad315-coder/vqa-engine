@@ -39,7 +39,7 @@ def _latest_run(project: Path) -> Path:
 @pytest.fixture()
 def swept(tmp_path, monkeypatch, caplog):
     monkeypatch.setenv("QA_DEBUG", "")
-    monkeypatch.setenv("VQA_REQUEST_TIMEOUT_MS", "5000")
+    monkeypatch.setenv("GOVI_REQUEST_TIMEOUT_MS", "5000")
     with FakeApi() as api:
         project = build_project(tmp_path / "project", api.url, monkeypatch)
         yield api, project

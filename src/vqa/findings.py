@@ -1,4 +1,4 @@
-"""Deterministic consolidation of VQA result rows into actionable findings.
+"""Deterministic consolidation of Govi Testing Engine result rows into actionable findings.
 
 This module deliberately depends only on the JSON shape written to ``results.json``.
 It can therefore be used by a CLI, report generator, or external consumer without
@@ -169,7 +169,7 @@ def findings_to_json(findings: Sequence[Finding]) -> str:
     return json.dumps(findings_document(findings), indent=2, sort_keys=True, ensure_ascii=False) + "\n"
 
 
-def findings_to_markdown(findings: Sequence[Finding], *, title: str = "VQA Findings") -> str:
+def findings_to_markdown(findings: Sequence[Finding], *, title: str = "Govi Testing Engine Findings") -> str:
     """Render a compact deterministic Markdown report."""
 
     ordered = sorted(findings, key=lambda item: item.finding_id)
@@ -283,7 +283,7 @@ def export_findings_json(findings: Sequence[Finding], path: str | Path) -> Path:
 
 
 def export_findings_markdown(
-    findings: Sequence[Finding], path: str | Path, *, title: str = "VQA Findings"
+    findings: Sequence[Finding], path: str | Path, *, title: str = "Govi Testing Engine Findings"
 ) -> Path:
     """Write a deterministic UTF-8 Markdown export and return its path."""
 
@@ -650,7 +650,7 @@ def _build_finding(
         key=lambda value: _CONFIDENCE_ORDER[value],
     )
     identity = json.dumps(key, separators=(",", ":"), ensure_ascii=False)
-    finding_id = "VQA-" + hashlib.sha256(identity.encode("utf-8")).hexdigest()[:16].upper()
+    finding_id = "GOVI-" + hashlib.sha256(identity.encode("utf-8")).hexdigest()[:16].upper()
     rows = [row for row, _ in members]
     unique_ids = tuple(sorted({_text(row.get("test_id")) or "unknown" for row in rows}))
     # nsmallest == sorted()[:n] (same key, same tie order) but keeps only n

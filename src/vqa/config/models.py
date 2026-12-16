@@ -222,13 +222,13 @@ class ExternalIntegrationDef(BaseModel):
     name: str
     command: list[str]
     format: Literal["junit", "sarif", "zap_json", "k6", "playwright"] = "junit"
-    # Declares what an external JUnit-producing specialist covers. VQA does
+    # Declares what an external JUnit-producing specialist covers. Govi Testing Engine does
     # not embed those protocol runtimes; it preserves their evidence under a
     # clear, filterable protocol label in results and Excel instead.
     api_protocol: Optional[Literal["rest", "graphql", "grpc", "asyncapi", "pact", "webhook"]] = None
     # Playwright Test (JavaScript/TypeScript) has a rich JSON reporter. The
     # other language ecosystems use their normal runner's JUnit output but
-    # are tagged here so VQA reports them as Playwright browser suites.
+    # are tagged here so Govi Testing Engine reports them as Playwright browser suites.
     playwright_language: Optional[
         Literal["javascript-typescript", "python", "java", "dotnet"]
     ] = None
@@ -237,7 +237,7 @@ class ExternalIntegrationDef(BaseModel):
     ] = None
     framework_language: Optional[str] = None
     output_kind: Literal["file", "directory"] = "file"
-    # SARIF findings at or above this level fail the VQA run. Suppressed
+    # SARIF findings at or above this level fail the Govi Testing Engine run. Suppressed
     # findings never fail. Ignored for JUnit, whose own case statuses apply.
     sarif_fail_on: Literal["note", "warning", "error", "never"] = "warning"
     # OWASP ZAP Traditional JSON alerts at or above this risk fail the run.
@@ -348,8 +348,8 @@ class QAConfig(BaseModel):
     rate_limits: list[RateLimitDef] = Field(default_factory=list)
     method_enforcement: list[MethodEnforcementDef] = Field(default_factory=list)
     collection_invariants: list[CollectionInvariantDef] = Field(default_factory=list)
-    # Specialist open-source tools can run beside VQA and feed their JUnit
-    # evidence into the same results.json and Excel report. VQA owns the
+    # Specialist open-source tools can run beside Govi Testing Engine and feed their JUnit
+    # evidence into the same results.json and Excel report. Govi Testing Engine owns the
     # orchestration/reporting contract, not each specialist engine.
     integrations: list[ExternalIntegrationDef] = Field(default_factory=list)
 
@@ -454,11 +454,11 @@ class GeneratedIdDef(BaseModel):
     the CLIENT rather than generating it server-side, a later read succeeding
     never proves it is reading back what this exact create just made -- it
     could just as easily be reading something that already existed. Rather
-    than leave that create -> read link unresolved, VQA generates a fresh,
+    than leave that create -> read link unresolved, Govi Testing Engine generates a fresh,
     obviously-test value for `field` itself (see
     execution/fixtures.generate_test_id_value), injects it into the create
     request, and uses that EXACT value as this resource's id -- there is no
-    more ambiguity, because VQA chose the id.
+    more ambiguity, because Govi Testing Engine chose the id.
     """
 
     model_config = ConfigDict(extra="forbid")

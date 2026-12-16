@@ -69,7 +69,7 @@ _EXPECTATION_CONFIDENCE = {"declared", "authored", "inferred", "unresolved"}
 
 
 def _trusted_expectation(metadata: dict[str, Any]) -> bool:
-    """Resolve expectation trust without breaking plans from older VQA versions."""
+    """Resolve expectation trust without breaking plans from older Govi Testing Engine versions."""
     confidence = metadata.get("expectation_confidence")
     if confidence in _EXPECTATION_CONFIDENCE:
         return confidence in {"declared", "authored"}
@@ -250,7 +250,7 @@ def _record_own_creation(
     for resource_name, resource_def in resources.resources.items():
         if operation.operation_id in resource_def.created_by:
             if resource_name in generated_ids:
-                # Part 1 of the client-settable-id fix: VQA generated and
+                # Part 1 of the client-settable-id fix: Govi Testing Engine generated and
                 # sent this id itself, so it is the exact id regardless of
                 # whether (or how) the response happens to echo it back.
                 ledger.record(operation.operation_id, resource_name, generated_ids[resource_name])
@@ -437,7 +437,7 @@ def _run_single_call(
         # Part 1 of the client-settable-id fix: when this operation ITSELF
         # creates a resource with a `generated_id` (e.g. the G1 happy-path
         # test for the create operation, not a dependent fixture build),
-        # VQA generates and sends that id directly instead of leaving it to
+        # Govi Testing Engine generates and sends that id directly instead of leaving it to
         # the operation's own (possibly absent) qa-data default.
         request, generated_ids = inject_generated_id(resources, operation.operation_id, request)
     except (BindingError, TransportError) as exc:
@@ -844,8 +844,8 @@ def _run_workflow_case(
 
     def send(operation: Operation, request: dict[str, Any]) -> Response:
         # Part 1 of the client-settable-id fix: a declared workflow step
-        # that itself calls a create operation gets the same VQA-generated,
-        # VQA-controlled id as every other direct create in the engine.
+        # that itself calls a create operation gets the same GOVI-generated,
+        # GOVI-controlled id as every other direct create in the engine.
         request, generated_ids = inject_generated_id(resources, operation.operation_id, request)
         response = execute(transport, operation, request)
         creation_errors.extend(_record_own_creation(ledger, response, operation, resources, generated_ids))
@@ -1540,7 +1540,7 @@ def _run_lifecycle_case(
         else:
             resource_id_known = False
             if resource_name in generated:
-                # VQA chose this id itself; no response read-back needed or
+                # Govi Testing Engine chose this id itself; no response read-back needed or
                 # trusted -- see inject_generated_id.
                 resource_id = generated[resource_name]
                 resource_id_known = True

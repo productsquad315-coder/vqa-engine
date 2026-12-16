@@ -207,8 +207,8 @@ def test_cli_suggests_from_spec_without_touching_active_resources(tmp_path, caps
 def test_client_settable_id_gets_a_vqa_generated_id_proposal():
     """Part 1: Petstore-shaped gap -- the client sets `id` on create, so a
     later GET succeeding never proves it read back what this create just
-    made. Rather than reject the link, VQA generates and controls that id
-    itself: the ambiguity disappears because VQA chose the value."""
+    made. Rather than reject the link, Govi Testing Engine generates and controls that id
+    itself: the ambiguity disappears because Govi Testing Engine chose the value."""
     request_body_schema = {"type": "object", "properties": {"id": {"type": "integer"}}, "required": []}
     response_schema = {"type": "object", "properties": {"id": {"type": "integer"}}, "required": []}
     create = Operation(
@@ -229,11 +229,11 @@ def test_client_settable_id_gets_a_vqa_generated_id_proposal():
     assert proposal.tier == "vqa_generated_id"
     assert proposal.generated_id_field == "id"
     assert proposal.generated_id_kind == "integer"
-    assert any("VQA-GENERATED ID" in w and "'id'" in w for w in proposal.warnings)
+    assert any("GOVI-GENERATED ID" in w and "'id'" in w for w in proposal.warnings)
 
     parsed = yaml.safe_load(render_fixture_draft(report.proposals))
     assert parsed["resources"]["widget"]["generated_id"] == {"field": "id", "kind": "integer"}
-    assert "[VQA-GENERATED ID]" in render_fixture_draft(report.proposals)
+    assert "[GOVI-GENERATED ID]" in render_fixture_draft(report.proposals)
     # The normal review gate still applies: the dataclass having a generated
     # id does not by itself make it high-confidence or auto-acceptable.
     ResourcesConfig.model_validate(parsed)
@@ -274,7 +274,7 @@ def test_multiple_creates_on_one_collection_are_explained():
 def test_cli_writes_a_vqa_generated_id_draft_for_a_client_settable_id(tmp_path, capsys):
     """The exact Petstore-shaped gap (client sets `id` on create) must now
     produce a draft -- never just a rejection message -- clearly tagged as
-    VQA-generated-id, still subject to the normal review gate."""
+    GOVI-generated-id, still subject to the normal review gate."""
     spec = tmp_path / "openapi.yaml"
     spec.write_text(yaml.safe_dump({
         "openapi": "3.0.3",
@@ -304,7 +304,7 @@ def test_cli_writes_a_vqa_generated_id_draft_for_a_client_settable_id(tmp_path, 
     assert main(["suggest-fixtures", str(spec), "--out", str(draft)]) == 0
     out = capsys.readouterr().out
     assert draft.exists()
-    assert "VQA-generated-id" in out
+    assert "GOVI-generated-id" in out
     parsed = yaml.safe_load(draft.read_text(encoding="utf-8"))
     assert parsed["resources"]["widget"]["generated_id"] == {"field": "id", "kind": "integer"}
 

@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "vqa-engine-mcp"
 version = "0.2.0"
-description = "MCP server exposing the VQA engine's safe, curated workflow as tools for an AI assistant"
+description = "MCP server exposing Govi Testing Engine's safe, curated workflow as tools for an AI assistant"
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.11"

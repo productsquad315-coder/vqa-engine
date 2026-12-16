@@ -1,4 +1,4 @@
-"""Running bare `qa` (no subcommand) shows the VQA banner/start-guide
+"""Running bare `qa` (no subcommand) shows the Govi Testing Engine banner/start-guide
 instead of argparse's default usage error -- a first-run user typing just
 `qa` should land on "what is this," not a wall of usage text."""
 
@@ -9,7 +9,7 @@ def test_bare_invocation_shows_the_banner_and_exits_cleanly(capsys):
     exit_code = main([])
     captured = capsys.readouterr()
     assert exit_code == 0
-    assert "VQA" in captured.out
+    assert "Govi Testing Engine" in captured.out
     assert "DETERMINISTIC QUALITY ENGINE" in captured.out
     assert "Pilot" in captured.out
     assert "qa run ." in captured.out  # the start guide

@@ -145,7 +145,7 @@
             "source": "constant"
           }
         },
-        "mutation_policy": "creates VQA-owned resource 'widget'; cleanup uses deleteWidget"
+        "mutation_policy": "creates GOVI-owned resource 'widget'; cleanup uses deleteWidget"
       },
       "operation_id": "createWidget",
       "request": {
@@ -175,7 +175,7 @@
         "expectation_source": "declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.label",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup"
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup"
       },
       "operation_id": "createWidget",
       "request": {
@@ -205,7 +205,7 @@
         "expectation_source": "declared HTTP 201 response",
         "expectation_trusted": true,
         "field": "body.label",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup"
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup"
       },
       "operation_id": "createWidget",
       "request": {
@@ -235,7 +235,7 @@
         "expectation_source": "declared HTTP 201 response",
         "expectation_trusted": true,
         "field": "body.label",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup"
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup"
       },
       "operation_id": "createWidget",
       "request": {
@@ -265,7 +265,7 @@
         "expectation_source": "declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.label",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup"
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup"
       },
       "operation_id": "createWidget",
       "request": {
@@ -295,7 +295,7 @@
         "expectation_source": "declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.quantity",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup"
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup"
       },
       "operation_id": "createWidget",
       "request": {
@@ -325,7 +325,7 @@
         "expectation_source": "declared HTTP 201 response",
         "expectation_trusted": true,
         "field": "body.quantity",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup"
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup"
       },
       "operation_id": "createWidget",
       "request": {
@@ -355,7 +355,7 @@
         "expectation_source": "declared HTTP 201 response",
         "expectation_trusted": true,
         "field": "body.quantity",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup"
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup"
       },
       "operation_id": "createWidget",
       "request": {
@@ -385,7 +385,7 @@
         "expectation_source": "declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.quantity",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup"
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup"
       },
       "operation_id": "createWidget",
       "request": {
@@ -414,7 +414,7 @@
         "expectation_source": "required field plus declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.app_id",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup"
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup"
       },
       "operation_id": "createWidget",
       "request": {
@@ -442,7 +442,7 @@
         "expectation_source": "required field plus declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.label",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup"
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup"
       },
       "operation_id": "createWidget",
       "request": {
@@ -470,7 +470,7 @@
         "expectation_source": "required field plus declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.quantity",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup"
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup"
       },
       "operation_id": "createWidget",
       "request": {
@@ -498,7 +498,7 @@
         "expectation_source": "required field plus declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.asset_type",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup"
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup"
       },
       "operation_id": "createWidget",
       "request": {
@@ -526,7 +526,7 @@
         "expectation_source": "required field plus declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.metadata.note",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup"
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup"
       },
       "operation_id": "createWidget",
       "request": {
@@ -553,7 +553,7 @@
         "expectation_source": "required field plus declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.metadata",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup"
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup"
       },
       "operation_id": "createWidget",
       "request": {
@@ -579,7 +579,7 @@
         "expectation_source": "required field plus declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup"
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup"
       },
       "operation_id": "createWidget",
       "request": {
@@ -600,7 +600,7 @@
         "expectation_source": "declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.app_id",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
         "variant": "wrong_type"
       },
       "operation_id": "createWidget",
@@ -630,7 +630,7 @@
         "expectation_source": "declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.app_id",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
         "variant": "null"
       },
       "operation_id": "createWidget",
@@ -660,7 +660,7 @@
         "expectation_source": "declared HTTP 201 response",
         "expectation_trusted": true,
         "field": "body.app_id",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
         "variant": "empty"
       },
       "operation_id": "createWidget",
@@ -690,7 +690,7 @@
         "expectation_source": "declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.label",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
         "variant": "wrong_type"
       },
       "operation_id": "createWidget",
@@ -720,7 +720,7 @@
         "expectation_source": "declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.label",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
         "variant": "null"
       },
       "operation_id": "createWidget",
@@ -750,7 +750,7 @@
         "expectation_source": "declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.quantity",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
         "variant": "wrong_type"
       },
       "operation_id": "createWidget",
@@ -780,7 +780,7 @@
         "expectation_source": "declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.quantity",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
         "variant": "null"
       },
       "operation_id": "createWidget",
@@ -810,7 +810,7 @@
         "expectation_source": "declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.asset_type",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
         "variant": "wrong_type"
       },
       "operation_id": "createWidget",
@@ -840,7 +840,7 @@
         "expectation_source": "declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.asset_type",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
         "variant": "invalid_enum"
       },
       "operation_id": "createWidget",
@@ -870,7 +870,7 @@
         "expectation_source": "declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.asset_type",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
         "variant": "null"
       },
       "operation_id": "createWidget",
@@ -900,7 +900,7 @@
         "expectation_source": "declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.metadata.note",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
         "variant": "wrong_type"
       },
       "operation_id": "createWidget",
@@ -930,7 +930,7 @@
         "expectation_source": "declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.metadata.note",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
         "variant": "null"
       },
       "operation_id": "createWidget",
@@ -960,7 +960,7 @@
         "expectation_source": "declared HTTP 201 response",
         "expectation_trusted": true,
         "field": "body.metadata.note",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
         "variant": "empty"
       },
       "operation_id": "createWidget",
@@ -990,7 +990,7 @@
         "expectation_source": "declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.metadata",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
         "variant": "wrong_type"
       },
       "operation_id": "createWidget",
@@ -1018,7 +1018,7 @@
         "expectation_source": "declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.metadata",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
         "variant": "null"
       },
       "operation_id": "createWidget",
@@ -1046,7 +1046,7 @@
         "expectation_source": "declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
         "variant": "wrong_type"
       },
       "operation_id": "createWidget",
@@ -1068,7 +1068,7 @@
         "expectation_source": "declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
         "variant": "null"
       },
       "operation_id": "createWidget",
@@ -1090,7 +1090,7 @@
         "expectation_source": "declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.tags",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
         "optional": true,
         "variant": "wrong_type"
       },
@@ -1122,7 +1122,7 @@
         "expectation_source": "declared HTTP 422 response",
         "expectation_trusted": true,
         "field": "body.tags",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
         "optional": true,
         "variant": "null"
       },
@@ -1159,7 +1159,7 @@
         "expectation_confidence": "inferred",
         "expectation_source": "HTTP semantics infer that malformed JSON should receive a client-error response",
         "expectation_trusted": false,
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
         "variant": "truncated"
       },
       "operation_id": "createWidget",
@@ -1188,7 +1188,7 @@
         "expectation_confidence": "inferred",
         "expectation_source": "HTTP semantics infer that malformed JSON should receive a client-error response",
         "expectation_trusted": false,
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
         "variant": "not_json"
       },
       "operation_id": "createWidget",
@@ -1517,7 +1517,7 @@
             "source": "fixture"
           }
         },
-        "mutation_policy": "reviewed cleanup operation for VQA-owned resource 'widget'"
+        "mutation_policy": "reviewed cleanup operation for GOVI-owned resource 'widget'"
       },
       "operation_id": "deleteWidget",
       "request": {
@@ -1574,7 +1574,7 @@
         "expectation_source": "authored declared-case expectation",
         "expectation_trusted": true,
         "kind": "single",
-        "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+        "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
         "remove_headers": [
           "X-Widget-API-Key"
         ],

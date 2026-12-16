@@ -23,7 +23,7 @@ def test_the_demo_finds_all_four_planted_bugs_cleans_up_and_exits_zero(tmp_path,
     assert "POST /widgets: malformed input caused HTTP 500" in titles                            # bug 4
     assert any(f["endpoint"] == "POST /widgets" and "accepted" in f["observed_behavior"] for f in findings)  # bug 1
     assert json.loads((runs[0] / "resource-integrity.json").read_text(encoding="utf-8"))["passed"] is True
-    assert "VQA found" in out and "The 4 planted bugs" in out and "qa try" in out
+    assert "Govi Testing Engine found" in out and "The 4 planted bugs" in out and "qa try" in out
 
 
 def test_try_is_read_only_proven_by_a_server_that_records_every_write(tmp_path, capsys):

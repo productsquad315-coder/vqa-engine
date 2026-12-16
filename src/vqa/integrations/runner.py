@@ -1,4 +1,4 @@
-"""Run external QA engines and normalize their reports into VQA TestResults."""
+"""Run external QA engines and normalize their reports into Govi Testing Engine TestResults."""
 
 from __future__ import annotations
 
@@ -86,7 +86,7 @@ def _known_secret_values(definition: ExternalIntegrationDef, project: QAProject,
     }
 
 
-# What an integration child inherits from VQA's own environment. Everything
+# What an integration child inherits from Govi Testing Engine's own environment. Everything
 # else (API keys, cloud credentials, tokens exported for ${env:...}) stays
 # out: a child gets only what its definition's `env:` lists.
 _INHERITED_ENV = {
@@ -150,7 +150,7 @@ def _resolve_executable(command: str, project_dir: Path) -> str | None:
 
 
 def _expand_known_placeholders(value: str, placeholders: dict[str, str]) -> str:
-    """Expand VQA placeholders without interpreting braces inside secrets."""
+    """Expand Govi Testing Engine placeholders without interpreting braces inside secrets."""
     for name, replacement in placeholders.items():
         value = value.replace(f"{{{name}}}", replacement)
     return value
@@ -160,7 +160,7 @@ _PLACEHOLDER = re.compile(r"\{([A-Za-z_][A-Za-z0-9_]*)\}")
 
 
 def _unknown_placeholder(templates: Iterable[str], known: dict[str, str]) -> str | None:
-    """First `{identifier}` that is not a VQA placeholder (a typo such as
+    """First `{identifier}` that is not a Govi Testing Engine placeholder (a typo such as
     `{outptu}`). Anything else in braces -- a JSON argument, `{0}`, `{}` --
     is literal tool syntax and is passed through untouched."""
     for template in templates:
@@ -947,7 +947,7 @@ def run_integration(
         return IntegrationRun([result], True)
     try:
         # External tools own their raw report generation. Scrub credentials
-        # known to VQA immediately, before parsing or retaining the artifact.
+        # known to Govi Testing Engine immediately, before parsing or retaining the artifact.
         report_files = [output] if output.is_file() else sorted(output.rglob("*.xml"))
         if not report_files:
             raise ValueError(f"{definition.format.upper()} report directory contained no report files")

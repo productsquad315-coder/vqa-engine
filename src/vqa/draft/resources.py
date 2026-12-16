@@ -381,7 +381,7 @@ def _unique_name(name: str, used: set[str]) -> str:
 def render_ai_fixture_section(draft: ResourcesDraft) -> str:
     """The AI-resolved entries, in the same resources/fixtures/bind shape
     `fixture_document()` already produces for the deterministic pass, but
-    tagged `[AI-DRAFTED]` -- visually distinct from `[VQA-GENERATED ID]` /
+    tagged `[AI-DRAFTED]` -- visually distinct from `[GOVI-GENERATED ID]` /
     `[UNREVIEWED]` -- and ALWAYS additionally carrying the
     `unreviewed_low_confidence` tier underneath (see
     `build_ai_drafted_proposal`), so `qa review-fixtures --accept` refuses

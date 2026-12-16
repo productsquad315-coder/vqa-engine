@@ -1,1 +1,1 @@
-"""VQA: deterministic API QA engine."""
+"""Govi Testing Engine: deterministic API QA engine."""

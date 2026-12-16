@@ -21,7 +21,7 @@ from .resources_types import AuthRequirement, FixtureCandidate
 SYSTEM_PROMPT = """\
 You are resolving ambiguities a deterministic contract-analysis pass left
 unresolved while drafting `resources.yaml` fixtures (create -> read -> delete
-lifecycles) and an auth header scaffold for a QA testing engine, VQA. You
+lifecycles) and an auth header scaffold for a QA testing engine, Govi Testing Engine. You
 never run anything and you never see this API respond; every fact you use
 must come from the JSON Schema you are shown. You are a second opinion, not
 an oracle -- the deterministic pass already resolved everything it safely

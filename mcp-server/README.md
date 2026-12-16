@@ -1,8 +1,8 @@
 <!-- mcp-name: io.github.productsquad315-coder/vqa-engine-mcp -->
 
-# VQA Engine — MCP Server
+# Govi Testing Engine — MCP Server
 
-Exposes the `qa` CLI (the VQA engine, in the repo root) to an MCP client
+Exposes the `qa` CLI (Govi Testing Engine, in the repo root) to an MCP client
 (Claude Code, Claude Desktop, etc.) as **11 curated tools** — deliberately
 not a 1:1 mirror of every CLI flag. The engine itself can execute real
 POST/PUT/PATCH/DELETE requests against a live API, so this layer is built

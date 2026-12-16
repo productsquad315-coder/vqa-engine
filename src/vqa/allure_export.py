@@ -1,4 +1,4 @@
-"""Export VQA's normalized results into Allure's open result-file format."""
+"""Export Govi Testing Engine's normalized results into Allure's open result-file format."""
 from __future__ import annotations
 
 import hashlib
@@ -16,7 +16,7 @@ def _id(value: str) -> str:
     return hashlib.sha256(value.encode()).hexdigest()
 
 def _remove_earlier_vqa_results(out_dir: Path) -> None:
-    """Drop result files an earlier VQA export left behind, so a test that is
+    """Drop result files an earlier Govi Testing Engine export left behind, so a test that is
     no longer in this run cannot be reported as if it were. Allure result
     folders are shared between tools, so only files labelled framework=vqa go."""
     for path in out_dir.glob("*-result.json"):
@@ -45,7 +45,7 @@ def export_allure(run_dir: Path, out_dir: Path) -> int:
         test_id = result["test_id"]
         elapsed = int(result.get("elapsed_ms") or 0)
         token = str(uuid.uuid5(uuid.NAMESPACE_URL, "vqa:" + test_id))
-        payload = {"uuid": token, "historyId": _id(test_id), "testCaseId": _id(test_id), "name": test_id, "fullName": "vqa." + test_id, "status": _STATUS.get(result["status"], "unknown"), "stage": "finished", "start": 0, "stop": elapsed, "statusDetails": {"message": result.get("error") or ""}, "labels": [{"name": "framework", "value": "vqa"}, {"name": "suite", "value": result.get("rule", "VQA")}, {"name": "environment", "value": manifest.get("environment", "")}]}
+        payload = {"uuid": token, "historyId": _id(test_id), "testCaseId": _id(test_id), "name": test_id, "fullName": "vqa." + test_id, "status": _STATUS.get(result["status"], "unknown"), "stage": "finished", "start": 0, "stop": elapsed, "statusDetails": {"message": result.get("error") or ""}, "labels": [{"name": "framework", "value": "vqa"}, {"name": "suite", "value": result.get("rule", "Govi Testing Engine")}, {"name": "environment", "value": manifest.get("environment", "")}]}
         write_json_atomic(out_dir / f"{token}-result.json", payload, indent=None)
     write_text_atomic(out_dir / "environment.properties", f"vqa.environment={manifest.get('environment', '')}\nos.platform={platform.platform()}\n")
     return len(data["results"])

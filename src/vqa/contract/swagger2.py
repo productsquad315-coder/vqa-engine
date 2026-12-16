@@ -2,7 +2,7 @@
 
 The converter deliberately writes a reviewable OpenAPI 3 draft instead of
 silently changing a team's original contract. It covers the Swagger 2.0
-shapes VQA can execute safely: definitions, parameters, JSON/form bodies,
+shapes Govi Testing Engine can execute safely: definitions, parameters, JSON/form bodies,
 responses, server addresses, and common security schemes.
 """
 
@@ -21,7 +21,7 @@ class Swagger2ConversionError(ValueError):
 
 
 class _UnsupportedSerialization(Swagger2ConversionError):
-    """A parameter whose collectionFormat has no wire form VQA can send. Fatal
+    """A parameter whose collectionFormat has no wire form Govi Testing Engine can send. Fatal
     for the strict converter; a per-operation `blocking`/`lost` entry in the
     report-producing one."""
 
@@ -310,7 +310,7 @@ def _collection_serialization(parameter: dict[str, Any], context: str) -> dict[s
     # OpenAPI 3 has no tab-delimited style, and no space/pipe style outside
     # query/form bodies. Keep the converted document valid (`simple`/`form`,
     # no explode) while preserving Swagger's exact wire contract in namespaced
-    # extensions that VQA's loader and transport honour. A pair the transport
+    # extensions that Govi Testing Engine's loader and transport honour. A pair the transport
     # cannot send (`multi` in a path or header) is rejected by name.
     delimiters = {"tsv": "	", "ssv": " ", "pipes": "|"}
     if fmt in delimiters and (location, fmt) not in mapping:
@@ -514,7 +514,7 @@ def _convert_operation(
         for kind in ("consumes", "produces"):
             if len(operation.get(kind) or []) > 1:
                 _note("approximated", f"operation.{kind}", "multiple media types became ordered content entries; "
-                      "VQA picks JSON when declared, else the first")
+                      "Govi Testing Engine picks JSON when declared, else the first")
     normal_parameters: list[dict[str, Any]] = []
     normal_keys: set[tuple[str, str]] = set()
     body_parameter: dict[str, Any] | None = None

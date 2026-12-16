@@ -310,7 +310,7 @@
     "expectation_trusted": false,
     "field": "body.name",
     "module": "pet",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup"
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup"
    },
    "operation_id": "addPet",
    "request": {
@@ -381,7 +381,7 @@
     "expectation_trusted": false,
     "field": "body.photoUrls",
     "module": "pet",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup"
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup"
    },
    "operation_id": "addPet",
    "request": {
@@ -449,7 +449,7 @@
     "expectation_trusted": false,
     "field": "body",
     "module": "pet",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup"
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup"
    },
    "operation_id": "addPet",
    "request": {
@@ -510,7 +510,7 @@
     "expectation_trusted": false,
     "field": "body.name",
     "module": "pet",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "variant": "wrong_type"
    },
    "operation_id": "addPet",
@@ -584,7 +584,7 @@
     "expectation_trusted": false,
     "field": "body.name",
     "module": "pet",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "variant": "null"
    },
    "operation_id": "addPet",
@@ -657,7 +657,7 @@
     "expectation_trusted": false,
     "field": "body.photoUrls",
     "module": "pet",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "variant": "wrong_type"
    },
    "operation_id": "addPet",
@@ -726,7 +726,7 @@
     "expectation_trusted": false,
     "field": "body.photoUrls",
     "module": "pet",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "variant": "null"
    },
    "operation_id": "addPet",
@@ -795,7 +795,7 @@
     "expectation_trusted": false,
     "field": "body",
     "module": "pet",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "variant": "wrong_type"
    },
    "operation_id": "addPet",
@@ -857,7 +857,7 @@
     "expectation_trusted": false,
     "field": "body",
     "module": "pet",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "variant": "null"
    },
    "operation_id": "addPet",
@@ -919,7 +919,7 @@
     "expectation_trusted": false,
     "field": "body.id",
     "module": "pet",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "optional": true,
     "variant": "wrong_type"
    },
@@ -992,7 +992,7 @@
     "expectation_trusted": false,
     "field": "body.id",
     "module": "pet",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "optional": true,
     "variant": "null"
    },
@@ -1068,7 +1068,7 @@
     "expectation_trusted": false,
     "field": "body.category",
     "module": "pet",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "optional": true,
     "variant": "wrong_type"
    },
@@ -1141,7 +1141,7 @@
     "expectation_trusted": false,
     "field": "body.category",
     "module": "pet",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "optional": true,
     "variant": "null"
    },
@@ -1217,7 +1217,7 @@
     "expectation_trusted": false,
     "field": "body.tags",
     "module": "pet",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "optional": true,
     "variant": "wrong_type"
    },
@@ -1290,7 +1290,7 @@
     "expectation_trusted": false,
     "field": "body.tags",
     "module": "pet",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "optional": true,
     "variant": "null"
    },
@@ -1365,7 +1365,7 @@
     "expectation_trusted": false,
     "field": "body.status",
     "module": "pet",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "optional": true,
     "variant": "wrong_type"
    },
@@ -1442,7 +1442,7 @@
     "expectation_trusted": false,
     "field": "body.status",
     "module": "pet",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "optional": true,
     "variant": "invalid_enum"
    },
@@ -1519,7 +1519,7 @@
     "expectation_trusted": false,
     "field": "body.status",
     "module": "pet",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "optional": true,
     "variant": "null"
    },
@@ -1598,7 +1598,7 @@
      ]
     },
     "module": "pet",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "variant": "truncated"
    },
    "operation_id": "addPet",
@@ -1669,7 +1669,7 @@
      ]
     },
     "module": "pet",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "variant": "not_json"
    },
    "operation_id": "addPet",
@@ -1697,11 +1697,11 @@
    "actual_status": null,
    "cause": "configuration",
    "elapsed_ms": null,
-   "error": "PUT request has no reviewed VQA ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup",
+   "error": "PUT request has no reviewed GOVI ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup",
    "evidence": {
     "readiness": {
      "passed": false,
-     "reason": "PUT request has no reviewed VQA ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup"
+     "reason": "PUT request has no reviewed GOVI ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup"
     },
     "request_sent": false
    },
@@ -1712,7 +1712,7 @@
     "expectation_trusted": true,
     "field": "body.name",
     "module": "pet",
-    "mutation_policy": "PUT request has no reviewed VQA ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup"
+    "mutation_policy": "PUT request has no reviewed GOVI ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup"
    },
    "operation_id": "updatePet",
    "request": {
@@ -1734,11 +1734,11 @@
    "actual_status": null,
    "cause": "configuration",
    "elapsed_ms": null,
-   "error": "PUT request has no reviewed VQA ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup",
+   "error": "PUT request has no reviewed GOVI ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup",
    "evidence": {
     "readiness": {
      "passed": false,
-     "reason": "PUT request has no reviewed VQA ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup"
+     "reason": "PUT request has no reviewed GOVI ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup"
     },
     "request_sent": false
    },
@@ -1749,7 +1749,7 @@
     "expectation_trusted": true,
     "field": "body.photoUrls",
     "module": "pet",
-    "mutation_policy": "PUT request has no reviewed VQA ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup"
+    "mutation_policy": "PUT request has no reviewed GOVI ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup"
    },
    "operation_id": "updatePet",
    "request": {
@@ -1769,11 +1769,11 @@
    "actual_status": null,
    "cause": "configuration",
    "elapsed_ms": null,
-   "error": "PUT request has no reviewed VQA ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup",
+   "error": "PUT request has no reviewed GOVI ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup",
    "evidence": {
     "readiness": {
      "passed": false,
-     "reason": "PUT request has no reviewed VQA ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup"
+     "reason": "PUT request has no reviewed GOVI ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup"
     },
     "request_sent": false
    },
@@ -1784,7 +1784,7 @@
     "expectation_trusted": true,
     "field": "body",
     "module": "pet",
-    "mutation_policy": "PUT request has no reviewed VQA ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup"
+    "mutation_policy": "PUT request has no reviewed GOVI ownership and cleanup policy; configure resources.yaml or use a reviewed workflow with cleanup"
    },
    "operation_id": "updatePet",
    "request": {
@@ -2525,7 +2525,7 @@
      }
     },
     "module": "store",
-    "mutation_policy": "creates VQA-owned resource 'order'; cleanup uses deleteOrder"
+    "mutation_policy": "creates GOVI-owned resource 'order'; cleanup uses deleteOrder"
    },
    "operation_id": "placeOrder",
    "request": {
@@ -2591,7 +2591,7 @@
     "expectation_trusted": true,
     "field": "body",
     "module": "store",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup"
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup"
    },
    "operation_id": "placeOrder",
    "request": {
@@ -2652,7 +2652,7 @@
     "expectation_trusted": true,
     "field": "body",
     "module": "store",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "variant": "wrong_type"
    },
    "operation_id": "placeOrder",
@@ -2714,7 +2714,7 @@
     "expectation_trusted": true,
     "field": "body",
     "module": "store",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "variant": "null"
    },
    "operation_id": "placeOrder",
@@ -2776,7 +2776,7 @@
     "expectation_trusted": true,
     "field": "body.id",
     "module": "store",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "optional": true,
     "variant": "wrong_type"
    },
@@ -2845,7 +2845,7 @@
     "expectation_trusted": true,
     "field": "body.id",
     "module": "store",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "optional": true,
     "variant": "null"
    },
@@ -2915,7 +2915,7 @@
     "expectation_trusted": true,
     "field": "body.petId",
     "module": "store",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "optional": true,
     "variant": "wrong_type"
    },
@@ -2984,7 +2984,7 @@
     "expectation_trusted": true,
     "field": "body.petId",
     "module": "store",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "optional": true,
     "variant": "null"
    },
@@ -3054,7 +3054,7 @@
     "expectation_trusted": true,
     "field": "body.quantity",
     "module": "store",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "optional": true,
     "variant": "wrong_type"
    },
@@ -3123,7 +3123,7 @@
     "expectation_trusted": true,
     "field": "body.quantity",
     "module": "store",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "optional": true,
     "variant": "null"
    },
@@ -3193,7 +3193,7 @@
     "expectation_trusted": true,
     "field": "body.shipDate",
     "module": "store",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "optional": true,
     "variant": "wrong_type"
    },
@@ -3264,7 +3264,7 @@
     "expectation_trusted": true,
     "field": "body.shipDate",
     "module": "store",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "optional": true,
     "variant": "null"
    },
@@ -3334,7 +3334,7 @@
     "expectation_trusted": true,
     "field": "body.status",
     "module": "store",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "optional": true,
     "variant": "wrong_type"
    },
@@ -3405,7 +3405,7 @@
     "expectation_trusted": true,
     "field": "body.status",
     "module": "store",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "optional": true,
     "variant": "invalid_enum"
    },
@@ -3476,7 +3476,7 @@
     "expectation_trusted": true,
     "field": "body.status",
     "module": "store",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "optional": true,
     "variant": "null"
    },
@@ -3546,7 +3546,7 @@
     "expectation_trusted": true,
     "field": "body.complete",
     "module": "store",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "optional": true,
     "variant": "wrong_type"
    },
@@ -3615,7 +3615,7 @@
     "expectation_trusted": true,
     "field": "body.complete",
     "module": "store",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "optional": true,
     "variant": "null"
    },
@@ -3688,7 +3688,7 @@
      ]
     },
     "module": "store",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "variant": "truncated"
    },
    "operation_id": "placeOrder",
@@ -3759,7 +3759,7 @@
      ]
     },
     "module": "store",
-    "mutation_policy": "operation creates a configured VQA-owned resource with cleanup",
+    "mutation_policy": "operation creates a configured GOVI-owned resource with cleanup",
     "variant": "not_json"
    },
    "operation_id": "placeOrder",

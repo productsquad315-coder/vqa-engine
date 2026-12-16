@@ -1,6 +1,6 @@
 """A small widget API with four PLANTED flaws, for `qa demo`.
 
-It exists so a newcomer can see VQA find real problems in about twenty seconds
+It exists so a newcomer can see Govi Testing Engine find real problems in about twenty seconds
 with no configuration, no account and no network. Everything is standard
 library (the test-only FastAPI apps are not installed for users), binds to
 127.0.0.1 only, and is deterministic: ids are w1, w2, ... per server.
@@ -57,7 +57,7 @@ def _responses(success: str, *, with_422: bool = False, with_404: bool = False) 
 
 OPENAPI: dict[str, Any] = {
     "openapi": "3.0.3",
-    "info": {"title": "VQA demo widgets", "version": "1.0.0"},
+    "info": {"title": "Govi Testing Engine demo widgets", "version": "1.0.0"},
     "security": [{"ApiKey": []}],
     "components": {
         "securitySchemes": {"ApiKey": {"type": "apiKey", "in": "header", "name": "X-API-Key"}},

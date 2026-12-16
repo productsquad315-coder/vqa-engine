@@ -43,7 +43,7 @@ _PLACEHOLDER_RE = re.compile(r"^<fixture:(.+)>$")
 # Part 1 of the client-settable-id fix (plan/fixture_proposals.py explains
 # when a resource gets `generated_id`): a reserved, obviously-out-of-range
 # integer floor and a recognizable string prefix, so a generated test value
-# is identifiable as VQA's own data even against a target that does not
+# is identifiable as Govi Testing Engine's own data even against a target that does not
 # isolate test data from real records.
 _GENERATED_ID_PREFIX = "vqa-test-"
 _GENERATED_INT_FLOOR = 900_000_000_000
@@ -76,9 +76,9 @@ def inject_generated_id(
 
     For every resource whose `created_by` includes `operation_id` and which
     declares `generated_id`, fills that exact request-body field with a
-    fresh, VQA-chosen value -- UNLESS the field is already present (a
+    fresh, GOVI-chosen value -- UNLESS the field is already present (a
     reviewed fixture step, or a deliberate G6/G12 fault test, explicitly set
-    it; VQA must never clobber a value the test intentionally provided), OR
+    it; Govi Testing Engine must never clobber a value the test intentionally provided), OR
     the body is not a JSON object at all (a deliberately wrong-typed body --
     a string, a list, `None` -- for a G6/G12 fault test has no field to set
     and must never be coerced into one).
@@ -273,7 +273,7 @@ class FixtureBuilder:
             # Part 1 of the client-settable-id fix: this step creates a
             # resource whose id the CLIENT (not the server) sets. Generate a
             # fresh, obviously-test value for that exact request-body field
-            # BEFORE sending the request, so VQA -- not an ambiguous response
+            # BEFORE sending the request, so Govi Testing Engine -- not an ambiguous response
             # read-back -- is the authority on what this resource's id is.
             step_request, generated_this_step = inject_generated_id(
                 self.resources, step.operation, step_request, exclude=frozenset(captured_this_build),
@@ -292,7 +292,7 @@ class FixtureBuilder:
             for resource_name, resource_def in self.resources.resources.items():
                 if step.operation in resource_def.created_by and resource_name not in captured_this_build:
                     if resource_name in generated_this_step:
-                        # VQA chose this id itself; no need to (and no
+                        # Govi Testing Engine chose this id itself; no need to (and no
                         # guarantee the response would) echo it back.
                         resource_id = generated_this_step[resource_name]
                     else:

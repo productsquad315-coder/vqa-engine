@@ -145,7 +145,7 @@ def classify_operation(row: Mapping[str, Any] | object) -> CoverageConfidence:
     return CoverageConfidence(
         operation_id, "unknown",
         "No completed, executable, blocked, or explicit exclusion evidence is available." + detail,
-        "Add a contract, observed traffic, or an approved test case so VQA can assess this operation.",
+        "Add a contract, observed traffic, or an approved test case so Govi Testing Engine can assess this operation.",
         executable, blocked, completed,
     )
 

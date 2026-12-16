@@ -1,4 +1,4 @@
-"""Compare verified, portable VQA run bundles without executing tests."""
+"""Compare verified, portable Govi Testing Engine run bundles without executing tests."""
 
 from __future__ import annotations
 

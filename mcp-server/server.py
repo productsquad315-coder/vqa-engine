@@ -1,4 +1,4 @@
-"""MCP server wrapping the `qa` CLI (the VQA engine) as a set of safe,
+"""MCP server wrapping the `qa` CLI (Govi Testing Engine) as a set of safe,
 curated tools -- not a 1:1 mirror of every CLI flag.
 
 Design rules (see mcp-server/README.md for the rationale):
@@ -41,7 +41,7 @@ from mcp.types import ToolAnnotations
 
 mcp = MCPServer(
     name="vqa-engine",
-    title="VQA Engine",
+    title="Govi Testing Engine",
     description=(
         "Deterministic REST/OpenAPI contract-testing engine. Generates and "
         "runs API tests from an OpenAPI/Swagger spec -- no AI, no randomness "
@@ -92,7 +92,7 @@ class QANewProjectResult(QACommandResult):
 
 
 class QACheckResult(QACommandResult):
-    plan: dict[str, Any] | None = Field(default=None, description="The compiled test plan (plan.json): every test VQA would run, and why each Blocked one is blocked.")
+    plan: dict[str, Any] | None = Field(default=None, description="The compiled test plan (plan.json): every test Govi Testing Engine would run, and why each Blocked one is blocked.")
 
 
 class QACoverageResult(QACommandResult):
@@ -411,7 +411,7 @@ async def qa_run_with_writes(
     resolved = _resolve_existing_dir(project_dir)
     elicitation = await ctx.elicit(
         message=(
-            f"An assistant is asking to run VQA against the project at "
+            f"An assistant is asking to run Govi Testing Engine against the project at "
             f"{resolved}, WITH writes approved -- this will send real "
             f"POST/PUT/PATCH/DELETE requests to the live target configured "
             f"in this project's qa.yaml. Approve?"

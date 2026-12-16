@@ -3,12 +3,12 @@
 ``classify_root_cause`` is the original, report-compatible three-bucket
 classifier.  ``classify_failure`` is the newer, operator-facing layer: it
 answers the first question a person triaging a run asks -- *is this the
-product, this test's data, the VQA project configuration, the target
-environment, or VQA itself?*  It intentionally preserves the older function
+product, this test's data, the Govi Testing Engine project configuration, the target
+environment, or Govi Testing Engine itself?*  It intentionally preserves the older function
 so existing Excel reports and project overrides keep their current meaning.
 
 The new classification never promotes an untrusted generated request to an
-API defect.  When VQA records ``needs review`` or ``test data``, the result is
+API defect.  When Govi Testing Engine records ``needs review`` or ``test data``, the result is
 reported as invalid test data until a user supplies a reviewed expectation.
 
 Root-cause classification for Fail results -- direct answer to pilot
@@ -42,7 +42,7 @@ API_PRODUCT_DEFECT = "API/product defect"
 INVALID_TEST_DATA = "invalid test data"
 CONFIGURATION_ERROR = "configuration error"
 TARGET_ENVIRONMENT_FAILURE = "target/environment failure"
-VQA_ENGINE_ERROR = "VQA engine error"
+VQA_ENGINE_ERROR = "Govi Testing Engine error"
 
 
 @dataclass(frozen=True)
@@ -73,15 +73,15 @@ def _extract_error_code(result: dict[str, Any]) -> Optional[str]:
 
 
 _RECORDED_CAUSES: dict[str, tuple[str, str, str]] = {
-    "api behavior": (API_PRODUCT_DEFECT, "high", "VQA recorded an API behavior mismatch."),
+    "api behavior": (API_PRODUCT_DEFECT, "high", "Govi Testing Engine recorded an API behavior mismatch."),
     "contract mismatch": (API_PRODUCT_DEFECT, "high", "The target violated its declared API contract."),
-    "test data": (INVALID_TEST_DATA, "high", "VQA recorded that the generated request was not valid for this target."),
+    "test data": (INVALID_TEST_DATA, "high", "Govi Testing Engine recorded that the generated request was not valid for this target."),
     "needs review": (INVALID_TEST_DATA, "low", "The generated request is not yet a reviewed, valid test fixture."),
-    "configuration": (CONFIGURATION_ERROR, "high", "VQA recorded a project or credential configuration error."),
-    "request construction": (CONFIGURATION_ERROR, "high", "VQA could not construct the configured request."),
+    "configuration": (CONFIGURATION_ERROR, "high", "Govi Testing Engine recorded a project or credential configuration error."),
+    "request construction": (CONFIGURATION_ERROR, "high", "Govi Testing Engine could not construct the configured request."),
     "environment": (TARGET_ENVIRONMENT_FAILURE, "high", "The target could not be reached or was unavailable."),
     "cleanup": (TARGET_ENVIRONMENT_FAILURE, "high", "The target could not complete required test cleanup."),
-    "engine": (VQA_ENGINE_ERROR, "high", "VQA recorded an internal engine error."),
+    "engine": (VQA_ENGINE_ERROR, "high", "Govi Testing Engine recorded an internal engine error."),
 }
 
 
@@ -102,7 +102,7 @@ def classify_failure(
     if status in (None, "Pass", "Not Executed"):
         return None
     if status == "EngineError":
-        return FailureClassification(VQA_ENGINE_ERROR, "high", "VQA could not complete its own execution or validation.")
+        return FailureClassification(VQA_ENGINE_ERROR, "high", "Govi Testing Engine could not complete its own execution or validation.")
 
     override = _matching_override(result, overrides)
     if override:
@@ -185,7 +185,7 @@ def classify_root_cause(
         if override:
             return override
 
-    # New VQA runs carry the observed cause from execution. Preserve the
+    # New Govi Testing Engine runs carry the observed cause from execution. Preserve the
     # legacy status heuristic only for older imported/retained bundles.
     observed = result.get("cause")
     if observed:
@@ -195,7 +195,7 @@ def classify_root_cause(
         return AUTH_CREDENTIAL
     if isinstance(status, int) and status >= 500:
         if _expected_only_a_client_error(result):
-            # This test sent input VQA built to be deliberately bad (a
+            # This test sent input Govi Testing Engine built to be deliberately bad (a
             # missing field, a malformed body, a stripped auth header, ...)
             # and expected a clean rejection. A 5xx here means the app's own
             # input handling crashed instead of validating -- that is a

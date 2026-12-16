@@ -234,7 +234,7 @@ def test_nothing_but_acceptance_writes_resources_yaml(tmp_path):
     assert accept_proposals(project, ["widget"], dry_run=False).wrote and _bytes(project) != before
 
 
-# -- Part 1 (VQA-generated id) and Part 2 (unreviewed low-confidence draft)
+# -- Part 1 (GOVI-generated id) and Part 2 (unreviewed low-confidence draft)
 # of the client-settable-id fix must flow through this exact same review
 # gate, never a separate/weaker one.
 
@@ -296,9 +296,9 @@ def test_review_surfaces_a_vqa_generated_id_proposal_that_can_be_accepted(tmp_pa
     [pet] = review_fixtures(project).proposals
     # Cleanup and a single 404 are both proven, so the ONLY reason this
     # wouldn't be "high" confidence under the old rules -- a client-settable
-    # id -- no longer blocks it: VQA generates and controls that id itself.
+    # id -- no longer blocks it: Govi Testing Engine generates and controls that id itself.
     assert pet.confidence == "high"
-    assert any("VQA-GENERATED ID" in w for w in pet.warnings)
+    assert any("GOVI-GENERATED ID" in w for w in pet.warnings)
     assert not pet.accept_blockers
 
     result = accept_proposals(project, ["pet"], dry_run=False)

@@ -121,7 +121,7 @@ def load_qa_project(
             QA_YAML, "<file>",
             f"No qa.yaml in {project_dir}"
             + ("" if project_dir.is_dir() else " (that folder does not exist)")
-            + ", so this folder is not a VQA project yet. "
+            + ", so this folder is not a Govi Testing Engine project yet. "
             "Start from your OpenAPI file with `qa new openapi.json`, answer a few questions with `qa init`, "
             "or see how it works first with `qa demo`.",
         ))

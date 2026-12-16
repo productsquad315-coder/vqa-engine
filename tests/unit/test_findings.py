@@ -65,8 +65,8 @@ def test_equivalent_failures_cluster_with_sorted_links_and_stable_id():
     assert forward == reversed_order
     assert len(forward) == 1
     finding = forward[0]
-    assert finding.finding_id.startswith("VQA-")
-    assert len(finding.finding_id) == 20
+    assert finding.finding_id.startswith("GOVI-")
+    assert len(finding.finding_id) == 21
     assert finding.category == "input validation"
     assert finding.confidence == "confirmed"
     assert finding.occurrence_count == 2

@@ -1,4 +1,4 @@
-"""Pure safety analysis for a proposed VQA run.
+"""Pure safety analysis for a proposed Govi Testing Engine run.
 
 This module deliberately knows nothing about the CLI, project files, or HTTP.
 It accepts the small pieces of information a planner already has and produces a

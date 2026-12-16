@@ -1,8 +1,8 @@
-# VQA config schema — read this instead of relying on memory
+# Govi Testing Engine config schema — read this instead of relying on memory
 
-Every field here is copied directly from `src/vqa/config/models.py` in the VQA engine repo, not reconstructed from examples. If you have file access to the actual engine checkout, re-read that file instead of trusting this copy — it's the ground truth; this is a snapshot of it. If you don't have file access (a bare Claude.ai chat), this is the best available substitute for reading the source yourself, and the one place in this skill written to be complete rather than illustrative.
+Every field here is copied directly from `src/vqa/config/models.py` in the Govi Testing Engine repo, not reconstructed from examples. If you have file access to the actual engine checkout, re-read that file instead of trusting this copy — it's the ground truth; this is a snapshot of it. If you don't have file access (a bare Claude.ai chat), this is the best available substitute for reading the source yourself, and the one place in this skill written to be complete rather than illustrative.
 
-Every model below rejects unknown fields (`extra="forbid"` in Pydantic) — a typo'd field name fails loudly at config-load time with a clear error, not silently. That's VQA's own design, not a limitation to work around.
+Every model below rejects unknown fields (`extra="forbid"` in Pydantic) — a typo'd field name fails loudly at config-load time with a clear error, not silently. That's Govi Testing Engine's own design, not a limitation to work around.
 
 ## `qa.yaml` top level (`QAConfig`)
 

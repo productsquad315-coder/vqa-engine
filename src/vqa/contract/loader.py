@@ -266,7 +266,7 @@ def load_spec(spec_path: Union[str, Path]) -> OpenAPI:
         raise SpecLoadError(f"{label} must be a JSON/YAML object with an `openapi` version field, but it is {kind}")
     if is_swagger2(raw_document):
         raise SpecLoadError(
-            f"Swagger 2.0 spec detected at {path}. VQA keeps the original unchanged; "
+            f"Swagger 2.0 spec detected at {path}. Govi Testing Engine keeps the original unchanged; "
             f"create a reviewable OpenAPI 3 draft with `qa import-spec {path}` and point qa.yaml at that draft."
         )
     if "openapi" not in raw_document:

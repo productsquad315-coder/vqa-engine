@@ -195,7 +195,7 @@ def _enforce_mutation_safety(plan: Plan, project: "QAProject", *, read_only: boo
             policy = f"{kind} is generated from a configured resource and uses its cleanup ledger"
         elif operation.operation_id in create_ops:
             allowed = True
-            policy = "operation creates a configured VQA-owned resource with cleanup"
+            policy = "operation creates a configured GOVI-owned resource with cleanup"
         elif operation.operation_id in cleanup_ops and _contains_fixture(test.request):
             allowed = True
             policy = "operation cleans a configured fixture-owned resource"
@@ -211,7 +211,7 @@ def _enforce_mutation_safety(plan: Plan, project: "QAProject", *, read_only: boo
         else:
             allowed = False
             policy = (
-                f"{operation.method} request has no reviewed VQA ownership and cleanup policy; "
+                f"{operation.method} request has no reviewed Govi Testing Engine ownership and cleanup policy; "
                 "configure resources.yaml or use a reviewed workflow with cleanup"
             )
         # A rule that already named its specific policy (G1 names the owned

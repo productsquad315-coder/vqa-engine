@@ -63,7 +63,7 @@ def _no_openapi_runtime(monkeypatch):
 def test_g1_happy_path_for_the_create_operation_sends_the_generated_id():
     """Mirrors what the live Petstore demo actually needs: the create
     response here never echoes any id, exactly like the real backend's
-    quirky behavior VQA's probe uncovered -- the fix must not depend on it."""
+    quirky behavior Govi Testing Engine's probe uncovered -- the fix must not depend on it."""
     seen_bodies = []
     state = {"deleted": False}
 

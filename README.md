@@ -1,4 +1,4 @@
-# VQA Engine
+# Govi Testing Engine
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
@@ -55,7 +55,7 @@ Three safety gates run, in this order, before anything is allowed to execute:
 
 ```
 qa                        show a short built-in guide (what this is, quick start)
-qa demo                   see VQA find planted bugs in a sample API (no setup)
+qa demo                   see Govi Testing Engine find planted bugs in a sample API (no setup)
 qa try SPEC                read-only first look at your API from its contract
 qa new SPEC                 create a ready-to-edit project from a contract
 qa init .                    ask for your API details and save a starter qa.yaml
@@ -92,7 +92,7 @@ qa describe .                                          explore a spec's operatio
 | File | What it's for | Key rule |
 |---|---|---|
 | `qa.yaml` | Project settings: spec location, environment URL(s), validation status codes, `cost_sensitive_operations`, `coverage_exceptions` | `coverage_exceptions` only silences a "no test exists" warning — it never blocks or unblocks execution. `cost_sensitive_operations` does block, unconditionally. |
-| `resources.yaml` | How VQA creates, reads, and cleans up a resource it owns (`created_by`/`id`/`cleanup`), plus `fixtures:`/`bind:` to wire that resource's id into every operation that consumes it | `cleanup` is required — there is no version of this file that skips real ownership tracking. `resources:` alone does *not* bind ids into consumer operations; `fixtures:`/`bind:` is a separate, required second step. |
+| `resources.yaml` | How Govi Testing Engine creates, reads, and cleans up a resource it owns (`created_by`/`id`/`cleanup`), plus `fixtures:`/`bind:` to wire that resource's id into every operation that consumes it | `cleanup` is required — there is no version of this file that skips real ownership tracking. `resources:` alone does *not* bind ids into consumer operations; `fixtures:`/`bind:` is a separate, required second step. |
 | `cases/*.yaml` | Hand-written test cases: a single reviewed operation (bypasses the cleanup gate because a human named it), a fan-out across many operations (does *not* bypass the gate), or a multi-step `workflow:` | A single-operation case *will* fire for real with no cleanup if you write one — that's a deliberate decision, not a default. |
 
 ## Installing

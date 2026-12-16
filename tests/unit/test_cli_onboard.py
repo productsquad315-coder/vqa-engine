@@ -1,6 +1,6 @@
 """`qa onboard` must turn every reachable failure into its own clear message,
 never fall through to the generic top-level "unexpected ... this is probably
-a VQA bug" handler."""
+a Govi Testing Engine bug" handler."""
 
 from vqa.cli import main
 

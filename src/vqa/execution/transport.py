@@ -77,7 +77,7 @@ _DEFAULT_TIMEOUT_MS = 30_000.0
 
 def _default_timeout_ms() -> float:
     try:
-        value = float(os.environ.get("VQA_REQUEST_TIMEOUT_MS", ""))
+        value = float(os.environ.get("GOVI_REQUEST_TIMEOUT_MS", ""))
     except ValueError:
         return _DEFAULT_TIMEOUT_MS
     return value if value > 0 else _DEFAULT_TIMEOUT_MS
@@ -347,7 +347,7 @@ def encode_query(query: Mapping[str, Any], styles: Optional[Mapping[str, Seriali
     """Encode a query string, serializing each array/object as its parameter declares.
 
     `styles` maps a parameter name to its declared (style, explode), optionally
-    followed by VQA's preserved Swagger collectionFormat and an exact vendor
+    followed by Govi Testing Engine's preserved Swagger collectionFormat and an exact vendor
     delimiter. Unstated means OpenAPI 3's query default: `form` with explode
     on, i.e. `a=1&a=2`. Collapsing every array to `a=1,2` made multi-item
     arrays (boundary and authored cases) reach the API in a shape its spec

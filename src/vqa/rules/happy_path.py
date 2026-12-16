@@ -19,9 +19,9 @@ def _mutation_policy(operation: Operation, baseline: Baseline, resources: Resour
         return True, "read-only operation"
     for name, resource in resources.resources.items():
         if operation.operation_id in resource.created_by:
-            return True, f"creates VQA-owned resource {name!r}; cleanup uses {resource.cleanup.operation}"
+            return True, f"creates GOVI-owned resource {name!r}; cleanup uses {resource.cleanup.operation}"
         if operation.operation_id == resource.cleanup.operation:
-            return True, f"reviewed cleanup operation for VQA-owned resource {name!r}"
+            return True, f"reviewed cleanup operation for GOVI-owned resource {name!r}"
     fixtures = {
         str(field.value)[len("<fixture:"):-1]
         for field in baseline.provenance.values()
@@ -34,7 +34,7 @@ def _mutation_policy(operation: Operation, baseline: Baseline, resources: Resour
     if owned and len(owned) == len(fixtures):
         return True, "mutates fixture-owned resource(s): " + ", ".join(owned)
     return False, (
-        f"generated {operation.method} write has no reviewed VQA resource ownership and cleanup policy; "
+        f"generated {operation.method} write has no reviewed Govi Testing Engine resource ownership and cleanup policy; "
         "map it in resources.yaml or author a reviewed case"
     )
 

@@ -1,6 +1,6 @@
 """Zero-configuration entry points: `qa demo`, `qa try SPEC`, `qa new SPEC`, `qa open`.
 
-A newcomer should see VQA find something real within seconds, without writing
+A newcomer should see Govi Testing Engine find something real within seconds, without writing
 a config file first. This module turns a contract (or the built-in demo API)
 into a runnable project; the CLI prints the result.
 """

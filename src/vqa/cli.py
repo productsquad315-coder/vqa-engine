@@ -45,8 +45,8 @@ _BANNER_PLAIN = r"""
 _QUICKSTART = """\
 FASTEST WAY IN
 
-  qa demo                     See VQA find 4 planted bugs in a sample API (20 seconds, nothing leaves your machine).
-  qa try openapi.json         Point VQA at YOUR contract (file or https link): safe, read-only, no setup.
+  qa demo                     See Govi Testing Engine find 4 planted bugs in a sample API (20 seconds, nothing leaves your machine).
+  qa try openapi.json         Point Govi Testing Engine at YOUR contract (file or https link): safe, read-only, no setup.
   qa new openapi.json         Create a ready-to-edit project for your API in this folder.
   qa open                     Open the latest report.
 
@@ -58,7 +58,7 @@ PILOT QUICKSTART
   4. qa verify-run runs/...   Verify retained evidence before sharing it.
 
 Start with a staging or disposable environment. `qa run` can send real
-requests; VQA only cleans up resources it created in the current run.
+requests; Govi Testing Engine only cleans up resources it created in the current run.
 
 Need help with a specific command? Run `qa <command> --help`. Full
 walkthrough: docs/QA_ENGINEER_GUIDE.md.
@@ -122,7 +122,7 @@ def _print_findings_story(result) -> None:
         return
     rank = {"confirmed": 0, "probable": 1, "needs review": 2, "test/config issue": 3}
     ordered = sorted(findings, key=lambda f: (rank.get(f.confidence, 9), -f.occurrence_count, f.title))
-    print(f"VQA found {len(findings)} thing(s) worth a look:")
+    print(f"Govi Testing Engine found {len(findings)} thing(s) worth a look:")
     for number, finding in enumerate(ordered[:10], 1):
         checks = f"{finding.occurrence_count} check" + ("" if finding.occurrence_count == 1 else "s")
         print(f"  {number}. [{finding.confidence}] {finding.title}  ({checks})")
@@ -139,7 +139,7 @@ def _cmd_demo(args: argparse.Namespace) -> int:
     from .quickstart import latest_report, open_path, run_demo
 
     directory = Path(args.dir)
-    print("VQA demo: a small API with 4 planted bugs. It runs on this computer only; nothing is sent anywhere.")
+    print("Govi Testing Engine demo: a small API with 4 planted bugs. It runs on this computer only; nothing is sent anywhere.")
     print("Planning and running the checks (about 10-20 seconds)...")
     started = time.monotonic()
     try:
@@ -155,7 +155,7 @@ def _cmd_demo(args: argparse.Namespace) -> int:
     print()
     _print_findings_story(result)
     print()
-    print("The 4 planted bugs (did VQA find them?):")
+    print("The 4 planted bugs (did Govi Testing Engine find them?):")
     for number, flaw in enumerate(PLANTED_FLAWS, 1):
         print(f"  {number}. {flaw}")
     print()
@@ -168,7 +168,7 @@ def _cmd_demo(args: argparse.Namespace) -> int:
 
 
 def _confirm_remote(url: str, assume_yes: bool) -> bool:
-    print(f"VQA will send READ-ONLY requests (GET/HEAD only; never POST, PUT, PATCH or DELETE) to: {url}")
+    print(f"Govi Testing Engine will send READ-ONLY requests (GET/HEAD only; never POST, PUT, PATCH or DELETE) to: {url}")
     if assume_yes:
         return True
     if not sys.stdin.isatty():
@@ -238,7 +238,7 @@ def _cmd_new(args: argparse.Namespace) -> int:
     except QuickstartError as exc:
         print(str(exc))
         return 1
-    print(f"Created a VQA project in {directory.resolve()}")
+    print(f"Created a Govi Testing Engine project in {directory.resolve()}")
     print(f"  openapi.json   the contract ({project.operations} operations)")
     print(f"  qa.yaml        API address {project.base_url}, environment '{project.environment}'")
     for note in project.notes:
@@ -254,7 +254,7 @@ def _cmd_new(args: argparse.Namespace) -> int:
 
 
 def _print_onboarding_assessment(assessment) -> None:
-    print(f"\nWhat VQA understands: {assessment.source.label}")
+    print(f"\nWhat Govi Testing Engine understands: {assessment.source.label}")
     print(assessment.summary)
     print("\nCoverage gaps to resolve:")
     for gap in assessment.coverage_gaps:
@@ -500,7 +500,7 @@ def _cmd_init(args: argparse.Namespace) -> int:
     validation_error_status = args.validation_error_status
 
     if not args.non_interactive:
-        print("VQA setup creates qa.yaml only. It does not contact your application.\n")
+        print("Govi Testing Engine setup creates qa.yaml only. It does not contact your application.\n")
         environment = environment or _ask("Environment name", "staging")
         api_url = api_url or _ask("API base URL (for example https://staging.example.com)")
         spec = spec or _ask("OpenAPI file path (leave blank to add later)")
@@ -626,7 +626,7 @@ def _cmd_check(args: argparse.Namespace) -> int:
         print(f"No qa.yaml found in {project_dir}. Start with: qa init {project_dir}")
         return 1
 
-    print("VQA safe check — no requests will be sent.\n")
+    print("Govi Testing Engine safe check — no requests will be sent.\n")
     doctor_code = _cmd_doctor(argparse.Namespace(project_dir=str(project_dir)))
     if doctor_code:
         print("\nSetup needs attention. Fix the BLOCKED items above, then run qa check again.")
@@ -655,9 +655,9 @@ def _cmd_check(args: argparse.Namespace) -> int:
 
 
 def _cmd_setup(args: argparse.Namespace) -> int:
-    """Check VQA runtime readiness."""
+    """Check Govi Testing Engine runtime readiness."""
     missing: list[str] = []
-    print("VQA setup — checking this installation.\n")
+    print("Govi Testing Engine setup — checking this installation.\n")
     for package in ("pydantic", "openapi-core", "playwright", "openpyxl", "pyyaml"):
         try:
             print(f"OK: {package} {importlib.metadata.version(package)}")
@@ -665,21 +665,21 @@ def _cmd_setup(args: argparse.Namespace) -> int:
             missing.append(package)
             print(f"BLOCKED: {package} is not installed")
     if missing:
-        print("\nThis VQA installation is incomplete. Re-run the installer, then run `qa setup` again.")
+        print("\nThis Govi Testing Engine installation is incomplete. Re-run the installer, then run `qa setup` again.")
         return 1
-    print("\nVQA is ready. Next: `qa connect .` to configure a project, or `qa check .` to validate one.")
+    print("\nGovi Testing Engine is ready. Next: `qa connect .` to configure a project, or `qa check .` to validate one.")
     return 0
 
 
 def _cmd_report(args: argparse.Namespace) -> int:
-    """Locate and explain the latest completed VQA evidence bundle."""
+    """Locate and explain the latest completed Govi Testing Engine evidence bundle."""
     project_dir = Path(args.project_dir)
     if args.run_dir:
         run_dir = Path(args.run_dir)
     else:
         candidates = [path for path in (project_dir / "runs").glob("*") if (path / "run-manifest.json").is_file()]
         if not candidates:
-            print(f"No completed VQA run found in {project_dir / 'runs'}. Run: qa run {project_dir}")
+            print(f"No completed Govi Testing Engine run found in {project_dir / 'runs'}. Run: qa run {project_dir}")
             return 1
         run_dir = max(candidates, key=lambda path: path.stat().st_mtime)
         newer_incomplete = [
@@ -696,7 +696,7 @@ def _cmd_report(args: argparse.Namespace) -> int:
         print(f"{run_dir} did not finish (it was interrupted or crashed), so its results are not trustworthy. Re-run: qa run {project_dir}")
         return 1
     if not manifest_path.is_file() or not results_path.is_file():
-        print(f"{run_dir} is not a complete VQA evidence bundle.")
+        print(f"{run_dir} is not a complete Govi Testing Engine evidence bundle.")
         return 1
     from .run_bundle import verify_run_manifest
     verification = verify_run_manifest(run_dir)
@@ -710,7 +710,7 @@ def _cmd_report(args: argparse.Namespace) -> int:
     counts = manifest.get("counts") or {}
     reports = sorted(run_dir.glob("*_QA_Report.xlsx"))
     findings_path = run_dir / "findings.json"
-    print("VQA report")
+    print("Govi Testing Engine report")
     print(f"Run: {run_dir}")
     print("Results: " + (", ".join(f"{status}: {count}" for status, count in sorted(counts.items())) or "no results"))
     if manifest.get("partial_run"):
@@ -1299,7 +1299,7 @@ def _fixture_tier_summary(proposals) -> str:
         f"{count} {label}"
         for label, count in (
             ("standard (server-confirmed)", by_tier.get("standard", 0)),
-            ("VQA-generated-id", by_tier.get("vqa_generated_id", 0)),
+            ("GOVI-generated-id", by_tier.get("vqa_generated_id", 0)),
             ("UNREVIEWED/low-confidence", by_tier.get("unreviewed_low_confidence", 0)),
         )
         if count
@@ -1366,7 +1366,7 @@ def _cmd_suggest_fixtures(args: argparse.Namespace) -> int:
             print(f"  - {where}: {rejection.reason}")
     print(
         "Review create inputs and cleanup, then copy approved entries into resources.yaml. "
-        "VQA-generated-id entries go through the same review gate as any other proposal (see the "
+        "GOVI-generated-id entries go through the same review gate as any other proposal (see the "
         "warning in the file). UNREVIEWED/low-confidence entries are additionally REFUSED by "
         "`qa review-fixtures --accept` until a human edits/confirms them."
     )
@@ -1451,7 +1451,7 @@ def _write_draft_setup_resources(directory: Path, draft, *, force: bool) -> "Pat
     if not draft.deterministic_proposals and not draft.ai_resolved:
         return None
     text = render_fixture_draft(draft.deterministic_proposals) if draft.deterministic_proposals else (
-        "# VQA offline fixture proposal. This file is never loaded automatically.\n"
+        "# Govi Testing Engine offline fixture proposal. This file is never loaded automatically.\n"
         "# The deterministic pass found no proposal at all for this contract; see the AI-DRAFTED\n"
         "# section below for what a model could still attempt from the rejected candidates.\n"
     )
@@ -1518,7 +1518,7 @@ def _cmd_draft_setup(args: argparse.Namespace) -> int:
     )
     ai_ran = False
 
-    print(f"Created a VQA project in {directory.resolve()}")
+    print(f"Created a Govi Testing Engine project in {directory.resolve()}")
     print(f"  openapi.json   the contract ({project.operations} operations)")
     for note in project.notes:
         print("Note: " + note)
@@ -1642,7 +1642,7 @@ def build_parser() -> argparse.ArgumentParser:
 
     parser = argparse.ArgumentParser(
         prog="qa",
-        description="VQA — deterministic API and browser quality checks.",
+        description="Govi Testing Engine — deterministic API and browser quality checks.",
         formatter_class=argparse.RawDescriptionHelpFormatter,
         epilog="""Pilot flow:
   qa init .  →  qa check .  →  qa run .  →  qa verify-run runs/...
@@ -1659,7 +1659,7 @@ Exit codes:
 Run `qa quickstart` for the safe first-run sequence, or
 `qa <command> --help` for command-specific options.""",
     )
-    parser.add_argument("--version", action="version", version=f"VQA {VERSION} (pilot)")
+    parser.add_argument("--version", action="version", version=f"Govi Testing Engine {VERSION} (pilot)")
     sub = parser.add_subparsers(dest="command")
 
     quickstart_p = sub.add_parser("quickstart", help="show the safe pilot first-run sequence")
@@ -1703,7 +1703,7 @@ Run `qa quickstart` for the safe first-run sequence, or
     onboard_p.add_argument("--force", action="store_true", help="replace an existing generated qa.yaml")
     onboard_p.set_defaults(func=_cmd_onboard)
 
-    setup_p = sub.add_parser("setup", help="check this VQA installation's dependencies")
+    setup_p = sub.add_parser("setup", help="check this Govi Testing Engine installation's dependencies")
     setup_p.set_defaults(func=_cmd_setup)
 
     import_spec_p = sub.add_parser(
@@ -1826,7 +1826,7 @@ Run `qa quickstart` for the safe first-run sequence, or
     )
     describe_p.set_defaults(func=_cmd_describe)
 
-    demo_p = sub.add_parser("demo", help="see VQA find planted bugs in a sample API (no setup, nothing leaves your machine)")
+    demo_p = sub.add_parser("demo", help="see Govi Testing Engine find planted bugs in a sample API (no setup, nothing leaves your machine)")
     demo_p.add_argument("--dir", default="vqa-demo", help="where to keep the demo project and report (default: vqa-demo)")
     demo_p.add_argument("--open", action="store_true", help="open the report when done")
     demo_p.set_defaults(func=_cmd_demo)
@@ -1935,7 +1935,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.command is None:
         print(BANNER)
         if Path("qa.yaml").is_file():
-            print("This folder is a VQA project. Next: `qa run -r` (read-only) or `qa run`, then `qa open`.")
+            print("This folder is a Govi Testing Engine project. Next: `qa run -r` (read-only) or `qa run`, then `qa open`.")
         return 0
     try:
         return args.func(args)
@@ -1961,7 +1961,7 @@ def main(argv: list[str] | None = None) -> int:
         detail = str(exc).strip() or "no further detail"
         print(
             f"qa {args.command}: unexpected {type(exc).__name__}: {detail}\n"
-            "This is probably a VQA bug or an unreadable input file. "
+            "This is probably a Govi Testing Engine bug or an unreadable input file. "
             "Re-run with QA_DEBUG=1 for the full traceback.",
             file=sys.stderr,
         )

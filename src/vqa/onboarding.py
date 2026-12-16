@@ -3,7 +3,7 @@
 This module deliberately does not read files, fetch URLs, or create projects.
 It gives the command layer a safe, small domain model before those side effects
 are introduced: identify what a person supplied, refuse dangerous or unclear
-input, and explain what VQA can do next.
+input, and explain what Govi Testing Engine can do next.
 
 This product onboards from one source kind only: an OpenAPI or Swagger
 contract (file or URL). A HAR recording or a bare application URL names a
@@ -22,7 +22,7 @@ from urllib.parse import urlsplit
 
 
 class OnboardingInputError(ValueError):
-    """Raised when VQA cannot safely identify an onboarding input."""
+    """Raised when Govi Testing Engine cannot safely identify an onboarding input."""
 
 
 class OnboardingSourceKind(str, Enum):
@@ -63,7 +63,7 @@ _CONTRACT_SUFFIXES = {".yaml", ".yml"}
 _UNSAFE_CONTROL = re.compile(r"[\x00-\x1f\x7f]")
 _WINDOWS_DRIVE_PATH = re.compile(r"^[A-Za-z]:[\\/]")
 _UNSUPPORTED_SOURCE_MESSAGE = (
-    "VQA could not identify this as an OpenAPI or Swagger contract. Use an OpenAPI/Swagger "
+    "Govi Testing Engine could not identify this as an OpenAPI or Swagger contract. Use an OpenAPI/Swagger "
     "file or URL (for example openapi.yaml or swagger.json), or see `qa new --help` / `qa try --help`."
 )
 
@@ -100,7 +100,7 @@ def assess_onboarding_input(value: str, *, content: str | bytes | None = None) -
     return OnboardingAssessment(
         source=source,
         status="ready_to_validate",
-        summary="VQA can validate this API contract and build a safe starter test plan.",
+        summary="Govi Testing Engine can validate this API contract and build a safe starter test plan.",
         what_vqa_can_do=(
             "List documented operations and declared authentication.",
             "Generate read-only checks from declared requests and responses.",
@@ -145,7 +145,7 @@ def _classify_file_reference(value: str, content: str | bytes | None) -> Onboard
             value,
             "file",
             "file name",
-            ("VQA still needs to validate that this is a supported OpenAPI or Swagger document.",),
+            ("Govi Testing Engine still needs to validate that this is a supported OpenAPI or Swagger document.",),
         )
     raise OnboardingInputError(_UNSUPPORTED_SOURCE_MESSAGE)
 
@@ -162,7 +162,7 @@ def _kind_from_content(content: str | bytes | None) -> OnboardingSourceKind | No
         raise OnboardingInputError("Supplied file content must be text.")
     stripped = content.lstrip("﻿ \t\r\n")
     if not stripped:
-        raise OnboardingInputError("The supplied file is empty, so VQA cannot identify it.")
+        raise OnboardingInputError("The supplied file is empty, so Govi Testing Engine cannot identify it.")
     try:
         document = json.loads(stripped)
     except json.JSONDecodeError:
@@ -177,4 +177,4 @@ def _kind_from_content(content: str | bytes | None) -> OnboardingSourceKind | No
         r"(?m)^\s*swagger\s*:\s*['\"]?2\.0", stripped
     ):
         return OnboardingSourceKind.API_CONTRACT
-    raise OnboardingInputError("VQA could not identify this content as an OpenAPI or Swagger document.")
+    raise OnboardingInputError("Govi Testing Engine could not identify this content as an OpenAPI or Swagger document.")

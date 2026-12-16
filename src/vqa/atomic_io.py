@@ -238,7 +238,7 @@ def _unlink_retry(path: str) -> None:
 
 @contextmanager
 def advisory_lock(
-    lock_path: Path | str, *, purpose: str = "a VQA command", timeout: float = 30.0, poll: float = 0.1,
+    lock_path: Path | str, *, purpose: str = "a Govi Testing Engine command", timeout: float = 30.0, poll: float = 0.1,
 ) -> Iterator[None]:
     """Hold ``lock_path`` exclusively; never wait longer than ``timeout`` seconds.
 
@@ -271,7 +271,7 @@ def advisory_lock(
             if time.monotonic() >= deadline:
                 who = f"process {pid}" if isinstance(pid, int) else "another process"
                 raise LockTimeoutError(
-                    f"Another VQA command ({owner.get('purpose', 'unknown')}, {who}) has held {lock_path} "
+                    f"Another Govi Testing Engine command ({owner.get('purpose', 'unknown')}, {who}) has held {lock_path} "
                     f"for over {timeout:g}s; wait for it to finish, or delete that file if it is left over."
                 ) from None
             time.sleep(poll)

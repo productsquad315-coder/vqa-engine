@@ -26,7 +26,7 @@ def test_openapi_link_create_then_read_passes_and_cleans_up(tmp_path, live_serve
     qa = yaml.safe_load((SAMPLE_PROJECT / "qa.yaml").read_text(encoding="utf-8"))
     qa["spec"] = str(spec_path); qa["environments"]["local"]["url"] = live_server.base_url
     (project / "qa.yaml").write_text(yaml.safe_dump(qa), encoding="utf-8")
-    # A generated create→read link is executable only when VQA has reviewed
+    # A generated create→read link is executable only when Govi Testing Engine has reviewed
     # ownership and cleanup for the created resource.
     (project / "resources.yaml").write_text(
         (SAMPLE_PROJECT / "resources.yaml").read_text(encoding="utf-8"),

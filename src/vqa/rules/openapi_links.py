@@ -88,7 +88,7 @@ def generate(contract: ContractModel, resources: ResourcesConfig | None = None) 
                         "query": _bind_cleanup(resource.cleanup.query, capture),
                         "body": _bind_cleanup(resource.cleanup.body, capture),
                     }
-                    ownership = f"VQA-owned resource {resource_name!r}; cleanup uses {resource.cleanup.operation}"
+                    ownership = f"GOVI-owned resource {resource_name!r}; cleanup uses {resource.cleanup.operation}"
                 result.tests.append(TestDefinition(
                     ids.unique(f"{source.operation_id}.openapi_link.{link.name}"), source.operation_id, "G21", {}, None,
                     metadata={"kind":"workflow", "openapi_link": link.name, "workflow_steps":[
