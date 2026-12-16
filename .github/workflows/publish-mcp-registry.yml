@@ -1,0 +1,22 @@
+name: Publish MCP Registry listing
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install official MCP publisher
+        run: |
+          curl -fsSL https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_linux_amd64.tar.gz | tar xz mcp-publisher
+          chmod +x mcp-publisher
+      - name: Authenticate with GitHub device flow
+        run: ./mcp-publisher login github
+      - name: Publish server metadata
+        run: ./mcp-publisher publish server.json
